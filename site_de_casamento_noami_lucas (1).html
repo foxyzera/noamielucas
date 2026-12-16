@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Casamento — Celebração do Amor</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fontes Google: Cormorant Garamond (Clássica/Romântica) e Plus Jakarta Sans (Moderna/Legível) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Biblioteca para gerar QR Code real do Pix -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        floral: {
+                            cream: '#FAF6F0',
+                            ivory: '#F5EFE6',
+                            wine: '#4E0B0E',
+                            plum: '#7B0D3E',
+                            magenta: '#C40D5E',
+                            crimson: '#D11A4E',
+                            coral: '#F2434C',
+                            terracotta: '#D63218',
+                            orange: '#F37216',
+                            burnt: '#D4550E',
+                            amber: '#F29F28',
+                            gold: '#F7C45F',
+                            petal: '#D6767B',
+                            orchid: '#E977BF',
+                            olive: '#5C6B2C',
+                            moss: '#424A16',
+                            sage: '#8AA88E',
+                            petrol: '#144652',
+                            slate: '#487696',
+                            charcoal: '#2A1D1F'
+                        }
+                    },
+                    backgroundImage: {
+                        'floral-gradient': 'linear-gradient(135deg, #FAF6F0 0%, #F5EFE6 50%, #F8EFE8 100%)',
+                        'orchid-gradient': 'linear-gradient(135deg, #7B0D3E 0%, #C40D5E 50%, #F37216 100%)',
+                        'sunset-shimmer': 'linear-gradient(45deg, #C40D5E, #F37216, #F29F28)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados complementares para estética refinada da paleta de orquídeas */
+        body {
+            background-color: #FAF6F0;
+            color: #2A1D1F;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(255, 253, 250, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(242, 159, 40, 0.32);
+        }
+
+        .gold-border-subtle {
+            border: 1px solid rgba(242, 159, 40, 0.35);
+        }
+
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, #C40D5E, #F37216, #F29F28, #5C6B2C, transparent);
+            transform: translateX(-50%);
+        }
+
+        @media (max-width: 768px) {
+            .timeline-line::before {
+                left: 20px;
+            }
+        }
+
+        /* Animações suaves */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(1deg); }
+        }
+        .animate-float {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+
+        /* Esconder scrollbar mantendo funcionalidade */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-floral-magenta/20 selection:text-floral-wine">
+
+    <!-- ==================== NAVEGAÇÃO SUPERIOR ==================== -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-[#FAF6F0]/90 backdrop-blur-md border-b border-floral-amber/30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Emblema Oficial Miniatura + Monograma -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 border-floral-amber/60 bg-[#FAF6F0] shadow-sm shrink-0">
+                        <img src="Gold Floral Romantic Rustic Wedding Monogram Logo (4).png" alt="Logo Noami & Lucas" onerror="this.style.display='none'" class="w-full h-full object-cover scale-125 group-hover:scale-135 transition-transform duration-300">
+                    </div>
+                    <div class="flex flex-col">
+                        <span id="nav-monogram" class="font-serif text-xl sm:text-2xl font-semibold text-floral-olive tracking-widest leading-none">N | L</span>
+                        <span class="text-[10px] uppercase tracking-widest text-floral-magenta font-semibold mt-0.5">12.02.2027</span>
+                    </div>
+                </a>
+
+                <!-- Links Desktop -->
+                <div class="hidden md:flex items-center space-x-7 text-sm font-medium text-floral-charcoal/85">
+                    <a href="#historia" class="hover:text-floral-magenta transition-colors">Nossa História</a>
+                    <a href="#galeria" class="hover:text-floral-magenta transition-colors">Galeria</a>
+                    <a href="#evento" class="hover:text-floral-magenta transition-colors">O Evento</a>
+                    <a href="#presentes" class="hover:text-floral-magenta transition-colors">Lista de Presentes</a>
+                    <a href="#recados" class="hover:text-floral-magenta transition-colors">Recados</a>
+                    <a href="#rsvp" class="px-5 py-2.5 rounded-full bg-orchid-gradient text-white hover:opacity-95 transition-all shadow-md shadow-floral-magenta/20">
+                        Confirmar Presença
+                    </a>
+                </div>
+
+                <!-- Botão Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Abrir Menu" class="md:hidden p-2 rounded-xl text-floral-wine hover:bg-floral-ivory transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#FAF6F0]/98 backdrop-blur-lg border-b border-floral-amber/30 px-4 pt-2 pb-6 space-y-2 shadow-xl">
+            <a href="#historia" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-floral-charcoal hover:bg-floral-ivory hover:text-floral-magenta">Nossa História</a>
+            <a href="#galeria" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-floral-charcoal hover:bg-floral-ivory hover:text-floral-magenta">Galeria de Fotos</a>
+            <a href="#evento" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-floral-charcoal hover:bg-floral-ivory hover:text-floral-magenta">Detalhes do Evento</a>
+            <a href="#presentes" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-floral-charcoal hover:bg-floral-ivory hover:text-floral-magenta">Lista de Presentes (Pix)</a>
+            <a href="#recados" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-floral-charcoal hover:bg-floral-ivory hover:text-floral-magenta">Mural de Recados</a>
+            <div class="pt-2">
+                <a href="#rsvp" class="mobile-link block w-full text-center px-5 py-3.5 rounded-full bg-orchid-gradient text-white font-medium shadow-md">
+                    Confirmar Presença
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== 1. HERO SECTION COM LOGO OFICIAL ==================== -->
+    <header id="inicio" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 sm:px-6 overflow-hidden bg-floral-cream">
+        <!-- Acentos Florais Sutis nas Bordas com Cores da Paleta (Magenta, Tangerina, Âmbar e Oliva) -->
+        <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-floral-magenta/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-floral-orange/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 left-1/4 w-72 h-72 rounded-full bg-floral-amber/15 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto text-center space-y-6 sm:space-y-8">
+            <!-- Faixa Superior -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 border border-floral-amber/45 text-floral-olive text-xs sm:text-sm font-semibold tracking-widest uppercase shadow-sm">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-floral-orange"></i>
+                <span>Celebração do Nosso Amor</span>
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-floral-magenta"></i>
+            </div>
+
+            <!-- LOGO / MONOGRAMA OFICIAL EM DESTAQUE -->
+            <div class="relative mx-auto max-w-[310px] sm:max-w-[390px] md:max-w-[430px] animate-float">
+                <div class="rounded-[2.25rem] p-2.5 sm:p-3 bg-[#FAF6F0] border-2 border-floral-amber/50 shadow-2xl shadow-floral-wine/10">
+                    <div class="rounded-[1.75rem] overflow-hidden bg-[#FAF6F0]">
+                        <img
+                            id="hero-official-logo"
+                            src="Gold Floral Romantic Rustic Wedding Monogram Logo (4).png"
+                            alt="Monograma Oficial Noami & Lucas - 12.02.2027"
+                            onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'py-12 px-6 text-center\'><div class=\'font-serif text-5xl text-floral-olive tracking-widest\'>N | L</div><div class=\'font-serif text-3xl text-floral-olive mt-2\'>Noami &amp; Lucas</div><div class=\'text-sm text-floral-olive mt-1\'>12.02.2027</div></div>';"
+                            class="w-full h-auto object-contain mx-auto block"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <!-- Título e Versículo -->
+            <div class="space-y-2 pt-1">
+                <h1 id="hero-couple-names" class="font-serif text-4xl sm:text-6xl font-semibold text-floral-wine tracking-tight leading-tight">
+                    Noami <span class="font-normal italic text-floral-magenta">&</span> Lucas
+                </h1>
+                <p class="font-serif italic text-lg sm:text-2xl text-floral-olive max-w-xl mx-auto">
+                    "Acima de tudo, porém, revistam-se do amor, que é o elo perfeito."
+                </p>
+            </div>
+
+            <!-- Data Oficial 12.02.2027 e Local -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-sm sm:text-base font-medium text-floral-charcoal/85">
+                <div class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-floral-petal/40">
+                    <i data-lucide="calendar-heart" class="w-5 h-5 text-floral-magenta"></i>
+                    <span id="hero-date-display" class="font-semibold text-floral-wine">12 de Fevereiro de 2027</span>
+                </div>
+                <div class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-floral-sage/40">
+                    <i data-lucide="map-pin" class="w-5 h-5 text-floral-olive"></i>
+                    <span id="hero-location-display">Jardim das Orquídeas, Fortaleza - CE</span>
+                </div>
+            </div>
+
+            <!-- Contagem Regressiva em Tempo Real para 12/02/2027 -->
+            <div class="pt-1">
+                <p class="text-xs uppercase tracking-widest text-floral-plum font-semibold mb-3">Contagem Regressiva para 12.02.2027</p>
+                <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto">
+                    <div class="glass-card rounded-2xl p-3 sm:p-4 shadow-sm border-b-2 border-b-floral-magenta">
+                        <span id="cd-days" class="block font-serif text-2xl sm:text-4xl font-bold text-floral-magenta">00</span>
+                        <span class="text-[11px] sm:text-xs uppercase tracking-wider text-floral-charcoal/70 font-medium">Dias</span>
+                    </div>
+                    <div class="glass-card rounded-2xl p-3 sm:p-4 shadow-sm border-b-2 border-b-floral-orange">
+                        <span id="cd-hours" class="block font-serif text-2xl sm:text-4xl font-bold text-floral-orange">00</span>
+                        <span class="text-[11px] sm:text-xs uppercase tracking-wider text-floral-charcoal/70 font-medium">Horas</span>
+                    </div>
+                    <div class="glass-card rounded-2xl p-3 sm:p-4 shadow-sm border-b-2 border-b-floral-amber">
+                        <span id="cd-minutes" class="block font-serif text-2xl sm:text-4xl font-bold text-floral-burnt">00</span>
+                        <span class="text-[11px] sm:text-xs uppercase tracking-wider text-floral-charcoal/70 font-medium">Min</span>
+                    </div>
+                    <div class="glass-card rounded-2xl p-3 sm:p-4 shadow-sm border-b-2 border-b-floral-olive">
+                        <span id="cd-seconds" class="block font-serif text-2xl sm:text-4xl font-bold text-floral-olive">00</span>
+                        <span class="text-[11px] sm:text-xs uppercase tracking-wider text-floral-charcoal/70 font-medium">Seg</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botões de Ação Rápida com Cores da Paleta -->
+            <div class="pt-3 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#rsvp" class="w-full sm:w-auto px-8 py-4 rounded-full bg-orchid-gradient text-white font-medium text-base shadow-lg shadow-floral-magenta/25 hover:opacity-95 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                    Confirmar Minha Presença
+                </a>
+                <a href="#presentes" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-floral-olive font-semibold text-base border-2 border-floral-olive/35 shadow-sm hover:bg-floral-olive hover:text-white hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="gift" class="w-5 h-5"></i>
+                    Presentear via Pix
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. NOSSA HISTÓRIA ==================== -->
+    <section id="historia" class="py-20 sm:py-28 px-4 sm:px-6 bg-white relative border-t border-floral-amber/25">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                <span class="text-xs font-semibold uppercase tracking-widest text-floral-orange">Como tudo começou</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-floral-wine">Nossa História de Amor</h2>
+                <div class="w-24 h-1 bg-sunset-shimmer mx-auto rounded-full"></div>
+                <p class="text-floral-charcoal/75 text-sm sm:text-base pt-2">
+                    Cada encontro, cada sorriso e cada sonho compartilhado nos trouxe até o dia 12 de Fevereiro de 2027, cercados de flores, alegria e pessoas amadas.
+                </p>
+            </div>
+
+            <!-- Linha do Tempo -->
+            <div class="relative timeline-line space-y-12">
+                <!-- Marco 1 -->
+                <div class="relative flex flex-col md:flex-row items-center justify-between">
+                    <div class="md:w-5/12 pl-12 md:pl-0 md:text-right md:pr-10 space-y-2">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-floral-magenta/10 text-floral-magenta text-xs font-semibold">Outubro de 2021</span>
+                        <h3 class="font-serif text-2xl font-semibold text-floral-wine">O Primeiro Olhar</h3>
+                        <p class="text-sm text-floral-charcoal/75 leading-relaxed">
+                            Em uma tarde vibrante de primavera, entre cafés e conversas que pareciam durar minutos, descobrimos afinidades que transformaram um simples encontro em destino.
+                        </p>
+                    </div>
+                    <div class="absolute left-2 md:left-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full bg-floral-cream border-2 border-floral-magenta flex items-center justify-center text-floral-magenta shadow-md z-10">
+                        <i data-lucide="coffee" class="w-4 h-4"></i>
+                    </div>
+                    <div class="hidden md:block md:w-5/12"></div>
+                </div>
+
+                <!-- Marco 2 -->
+                <div class="relative flex flex-col md:flex-row items-center justify-between">
+                    <div class="hidden md:block md:w-5/12"></div>
+                    <div class="absolute left-2 md:left-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full bg-floral-cream border-2 border-floral-orange flex items-center justify-center text-floral-orange shadow-md z-10">
+                        <i data-lucide="heart" class="w-4 h-4"></i>
+                    </div>
+                    <div class="md:w-5/12 pl-12 md:pl-10 space-y-2">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-floral-orange/15 text-floral-burnt text-xs font-semibold">Fevereiro de 2022</span>
+                        <h3 class="font-serif text-2xl font-semibold text-floral-wine">O Pedido de Namoro</h3>
+                        <p class="text-sm text-floral-charcoal/75 leading-relaxed">
+                            Sob as estrelas e com um buquê colorido de orquídeas e flores silvestres, oficializamos o início da nossa caminhada juntos, prometendo cumplicidade em todos os momentos.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Marco 3 -->
+                <div class="relative flex flex-col md:flex-row items-center justify-between">
+                    <div class="md:w-5/12 pl-12 md:pl-0 md:text-right md:pr-10 space-y-2">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-floral-olive/15 text-floral-olive text-xs font-semibold">Julho de 2025</span>
+                        <h3 class="font-serif text-2xl font-semibold text-floral-wine">Dissemos "Sim!"</h3>
+                        <p class="text-sm text-floral-charcoal/75 leading-relaxed">
+                            Durante uma viagem inesquecível, veio a pergunta mais esperada. Com lágrimas de alegria, marcamos a data dos nossos sonhos: 12 de Fevereiro de 2027.
+                        </p>
+                    </div>
+                    <div class="absolute left-2 md:left-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full bg-floral-cream border-2 border-floral-olive flex items-center justify-center text-floral-olive shadow-md z-10">
+                        <i data-lucide="gem" class="w-4 h-4"></i>
+                    </div>
+                    <div class="hidden md:block md:w-5/12"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GALERIA DE FOTOS ==================== -->
+    <section id="galeria" class="py-20 sm:py-24 px-4 sm:px-6 bg-floral-ivory/75 border-y border-floral-amber/25">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div class="space-y-2">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-floral-magenta">Memórias Eternizadas</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-floral-wine">Nossa Galeria</h2>
+                    <p class="text-sm sm:text-base text-floral-charcoal/75 max-w-xl">
+                        Clique em qualquer foto para ampliar ou adicione novas recordações especiais diretamente no nosso álbum.
+                    </p>
+                </div>
+
+                <!-- Botão para Adicionar Foto na Galeria -->
+                <div>
+                    <label for="upload-gallery-photo" class="cursor-pointer inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-floral-amber/50 text-sm font-semibold text-floral-wine hover:bg-floral-magenta hover:text-white transition-all shadow-sm">
+                        <i data-lucide="camera" class="w-4 h-4"></i>
+                        Adicionar Foto ao Álbum
+                    </label>
+                    <input type="file" id="upload-gallery-photo" accept="image/*" class="hidden">
+                </div>
+            </div>
+
+            <!-- Grid da Galeria -->
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Renderizado via JS com fotos artísticas estilizadas na paleta do casamento -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. DETALHES DO EVENTO & PALETA DE TRAJES ==================== -->
+    <section id="evento" class="py-20 sm:py-28 px-4 sm:px-6 bg-white">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                <span class="text-xs font-semibold uppercase tracking-widest text-floral-olive">Onde & Quando</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-floral-wine">Detalhes da Celebração</h2>
+                <div class="w-24 h-1 bg-sunset-shimmer mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Card Cerimônia -->
+                <div class="rounded-3xl p-8 bg-floral-cream gold-border-subtle shadow-sm hover:shadow-md transition-all text-center space-y-4">
+                    <div class="w-14 h-14 rounded-2xl bg-floral-magenta/10 text-floral-magenta flex items-center justify-center mx-auto">
+                        <i data-lucide="church" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold text-floral-wine">A Cerimônia</h3>
+                    <p class="text-sm text-floral-charcoal/75 leading-relaxed">
+                        <strong>12 de Fevereiro de 2027 às 16h30</strong> — Pedimos gentileza com a pontualidade para celebrarmos juntos o pôr do sol no altar.
+                    </p>
+                    <div class="pt-2 text-xs font-semibold text-floral-plum bg-floral-magenta/10 py-2 px-3 rounded-xl">
+                        Capela Jardim das Orquídeas
+                    </div>
+                </div>
+
+                <!-- Card Recepção -->
+                <div class="rounded-3xl p-8 bg-floral-cream gold-border-subtle shadow-sm hover:shadow-md transition-all text-center space-y-4">
+                    <div class="w-14 h-14 rounded-2xl bg-floral-orange/15 text-floral-orange flex items-center justify-center mx-auto">
+                        <i data-lucide="wine" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold text-floral-wine">A Recepção</h3>
+                    <p class="text-sm text-floral-charcoal/75 leading-relaxed">
+                        <strong>18h30</strong> — Logo após a bênção, brindaremos com jantar especial, música ao vivo e muita alegria.
+                    </p>
+                    <div class="pt-2 text-xs font-semibold text-floral-burnt bg-floral-orange/15 py-2 px-3 rounded-xl">
+                        Salão Cristal & Jardins
+                    </div>
+                </div>
+
+                <!-- Card Dress Code & Paleta dos Convidados -->
+                <div class="rounded-3xl p-8 bg-floral-cream gold-border-subtle shadow-sm hover:shadow-md transition-all text-center space-y-4">
+                    <div class="w-14 h-14 rounded-2xl bg-floral-olive/15 text-floral-olive flex items-center justify-center mx-auto">
+                        <i data-lucide="palette" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-semibold text-floral-wine">Traje & Paleta</h3>
+                    <p class="text-sm text-floral-charcoal/75 leading-relaxed">
+                        <strong>Passeio Completo</strong>. Inspire-se nas cores vibrantes e quentes da nossa festa (branco reservado à noiva).
+                    </p>
+                    <!-- Bolinhas da Paleta Oficial -->
+                    <div class="pt-1 flex items-center justify-center gap-1.5" title="Paleta do Casamento">
+                        <span class="w-5 h-5 rounded-full bg-[#4E0B0E] border border-white shadow-sm"></span>
+                        <span class="w-5 h-5 rounded-full bg-[#C40D5E] border border-white shadow-sm"></span>
+                        <span class="w-5 h-5 rounded-full bg-[#F2434C] border border-white shadow-sm"></span>
+                        <span class="w-5 h-5 rounded-full bg-[#F37216] border border-white shadow-sm"></span>
+                        <span class="w-5 h-5 rounded-full bg-[#F29F28] border border-white shadow-sm"></span>
+                        <span class="w-5 h-5 rounded-full bg-[#5C6B2C] border border-white shadow-sm"></span>
+                        <span class="w-5 h-5 rounded-full bg-[#144652] border border-white shadow-sm"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra de Localização & Mapa -->
+            <div class="mt-10 rounded-3xl p-6 sm:p-8 bg-floral-gradient gold-border-subtle flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-start sm:items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-floral-magenta shrink-0 border border-floral-amber/30">
+                        <i data-lucide="map-pinned" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 id="event-venue-name" class="font-serif text-2xl font-semibold text-floral-wine">Espaço Jardim das Orquídeas</h4>
+                        <p id="event-venue-address" class="text-sm text-floral-charcoal/75">Av. das Flores Nobres, 1450 — Jardim Botânico, Fortaleza - CE</p>
+                    </div>
+                </div>
+                <a id="event-map-link" href="https://maps.google.com/?q=Fortaleza+CE" target="_blank" rel="noopener noreferrer" class="w-full md:w-auto px-6 py-3.5 rounded-full bg-floral-petrol text-white text-sm font-medium hover:bg-floral-slate transition-all flex items-center justify-center gap-2 shrink-0 shadow-sm">
+                    <i data-lucide="navigation" class="w-4 h-4"></i>
+                    Abrir no Google Maps
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. LISTA DE PRESENTES VIA PIX ==================== -->
+    <section id="presentes" class="py-20 sm:py-28 px-4 sm:px-6 bg-floral-gradient border-t border-floral-amber/25">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span class="text-xs font-semibold uppercase tracking-widest text-floral-magenta">Mimos & Lua de Mel</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-floral-wine">Lista de Presentes</h2>
+                <div class="w-24 h-1 bg-sunset-shimmer mx-auto rounded-full"></div>
+                <p class="text-sm sm:text-base text-floral-charcoal/75 pt-2">
+                    Sua presença no dia 12.02.2027 é o nosso maior presente! Caso queira nos abençoar em nosso novo lar ou na lua de mel, preparamos cotas especiais via Pix.
+                </p>
+            </div>
+
+            <!-- Filtros de Categoria -->
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-10">
+                <button data-filter="todos" class="gift-filter-btn active px-5 py-2.5 rounded-full text-sm font-medium bg-floral-magenta text-white shadow-sm transition-all">Todos</button>
+                <button data-filter="lua-de-mel" class="gift-filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-white text-floral-charcoal border border-floral-amber/40 hover:bg-floral-ivory transition-all">Lua de Mel</button>
+                <button data-filter="casa" class="gift-filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-white text-floral-charcoal border border-floral-amber/40 hover:bg-floral-ivory transition-all">Nosso Lar</button>
+                <button data-filter="divertidos" class="gift-filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-white text-floral-charcoal border border-floral-amber/40 hover:bg-floral-ivory transition-all">Cotas Divertidas</button>
+            </div>
+
+            <!-- Grid de Presentes -->
+            <div id="gifts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Preenchido dinamicamente via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. CONFIRMAÇÃO DE PRESENÇA (RSVP) ==================== -->
+    <section id="rsvp" class="py-20 sm:py-28 px-4 sm:px-6 bg-white relative">
+        <div class="max-w-3xl mx-auto">
+            <div class="rounded-3xl p-6 sm:p-12 bg-floral-cream gold-border-subtle shadow-xl shadow-floral-wine/10">
+                <div class="text-center space-y-3 mb-8">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-floral-orange">Confirme sua presença</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-floral-wine">Você Vai Celebrar Conosco?</h2>
+                    <p class="text-sm sm:text-base text-floral-charcoal/75">
+                        Por favor, confirme sua presença para o dia <strong>12 de Fevereiro de 2027</strong> preenchendo os dados abaixo.
+                    </p>
+                </div>
+
+                <!-- Formulário RSVP -->
+                <form id="rsvp-form" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="rsvp-name" class="block text-xs font-semibold uppercase tracking-wider text-floral-wine/80 mb-2">Nome Completo *</label>
+                            <input type="text" id="rsvp-name" required placeholder="Ex: Mariana Oliveira" class="w-full px-4 py-3.5 rounded-2xl bg-white border border-floral-amber/45 focus:outline-none focus:border-floral-magenta focus:ring-2 focus:ring-floral-magenta/15 text-sm transition-all">
+                        </div>
+                        <div>
+                            <label for="rsvp-phone" class="block text-xs font-semibold uppercase tracking-wider text-floral-wine/80 mb-2">Telefone / WhatsApp *</label>
+                            <input type="tel" id="rsvp-phone" required placeholder="(85) 99999-9999" class="w-full px-4 py-3.5 rounded-2xl bg-white border border-floral-amber/45 focus:outline-none focus:border-floral-magenta focus:ring-2 focus:ring-floral-magenta/15 text-sm transition-all">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-floral-wine/80 mb-2">Você poderá comparecer? *</label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="rsvp-attending" value="Sim" checked class="peer sr-only">
+                                    <div class="text-center py-3 px-3 rounded-2xl bg-white border border-floral-amber/45 peer-checked:bg-floral-olive peer-checked:text-white peer-checked:border-floral-olive text-sm font-medium transition-all">
+                                        Sim, com certeza!
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="rsvp-attending" value="Não" class="peer sr-only">
+                                    <div class="text-center py-3 px-3 rounded-2xl bg-white border border-floral-amber/45 peer-checked:bg-floral-terracotta peer-checked:text-white peer-checked:border-floral-terracotta text-sm font-medium transition-all">
+                                        Infelizmente não
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="guests-count-wrapper">
+                            <label for="rsvp-guests" class="block text-xs font-semibold uppercase tracking-wider text-floral-wine/80 mb-2">Total de Pessoas (incluindo você)</label>
+                            <select id="rsvp-guests" class="w-full px-4 py-3.5 rounded-2xl bg-white border border-floral-amber/45 focus:outline-none focus:border-floral-magenta text-sm">
+                                <option value="1">1 pessoa (apenas eu)</option>
+                                <option value="2" selected>2 pessoas (eu + 1 acompanhante)</option>
+                                <option value="3">3 pessoas</option>
+                                <option value="4">4 pessoas</option>
+                                <option value="5">5 pessoas</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="rsvp-notes" class="block text-xs font-semibold uppercase tracking-wider text-floral-wine/80 mb-2">Restrições Alimentares ou Mensagem aos Noivos</label>
+                        <textarea id="rsvp-notes" rows="3" placeholder="Ex: Sem restrições. Mal podemos esperar por esse dia lindo!" class="w-full px-4 py-3 rounded-2xl bg-white border border-floral-amber/45 focus:outline-none focus:border-floral-magenta focus:ring-2 focus:ring-floral-magenta/15 text-sm transition-all"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-full bg-orchid-gradient text-white font-medium text-base shadow-lg shadow-floral-magenta/20 hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        Enviar Confirmação de Presença
+                    </button>
+                </form>
+
+                <!-- Comprovante Amigável Pós-Envio com Monograma -->
+                <div id="rsvp-receipt" class="hidden text-center space-y-5 py-6">
+                    <div class="w-20 h-20 rounded-full overflow-hidden border-2 border-floral-amber mx-auto bg-[#FAF6F0] shadow-md">
+                        <img src="Gold Floral Romantic Rustic Wedding Monogram Logo (4).png" alt="Monograma N | L" onerror="this.style.display='none'" class="w-full h-full object-cover scale-125">
+                    </div>
+                    <div class="space-y-1">
+                        <h3 class="font-serif text-3xl font-semibold text-floral-wine">Resposta Registrada com Carinho!</h3>
+                        <p id="receipt-subtitle" class="text-sm text-floral-charcoal/75">Obrigado por confirmar sua presença em nosso casamento.</p>
+                    </div>
+                    <div class="max-w-md mx-auto bg-white rounded-2xl p-5 border border-floral-amber/40 text-left text-sm space-y-2 shadow-sm">
+                        <div class="flex justify-between">
+                            <span class="text-floral-charcoal/60">Convidado:</span>
+                            <span id="receipt-name" class="font-semibold text-floral-wine"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-floral-charcoal/60">Status:</span>
+                            <span id="receipt-status" class="font-semibold text-floral-magenta"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-floral-charcoal/60">Pessoas confirmadas:</span>
+                            <span id="receipt-guests" class="font-semibold text-floral-charcoal"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-floral-charcoal/60">Data da Celebração:</span>
+                            <span class="font-semibold text-floral-olive">12.02.2027</span>
+                        </div>
+                    </div>
+                    <button type="button" id="rsvp-new-btn" class="text-sm font-semibold text-floral-magenta underline hover:text-floral-orange transition-colors">
+                        Registrar outro convidado ou alterar resposta
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. MURAL DE RECADOS ==================== -->
+    <section id="recados" class="py-20 sm:py-24 px-4 sm:px-6 bg-floral-ivory/75 border-t border-floral-amber/25">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                <span class="text-xs font-semibold uppercase tracking-widest text-floral-olive">Palavras que Aquecem o Coração</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-floral-wine">Mural de Recados</h2>
+                <div class="w-24 h-1 bg-sunset-shimmer mx-auto rounded-full"></div>
+                <p class="text-sm sm:text-base text-floral-charcoal/75 pt-2">
+                    Mensagens deixadas pelos nossos amigos e familiares através da lista de presentes ou da confirmação de presença.
+                </p>
+            </div>
+
+            <div id="messages-wall" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cards de recados renderizados via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== RODAPÉ COM LOGO OFICIAL ==================== -->
+    <footer class="bg-floral-wine text-white/85 py-14 px-4 sm:px-6 border-t-4 border-floral-amber">
+        <div class="max-w-5xl mx-auto flex flex-col items-center text-center space-y-5">
+            <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-floral-gold bg-[#FAF6F0] shadow-lg">
+                <img src="Gold Floral Romantic Rustic Wedding Monogram Logo (4).png" alt="Logo Oficial Noami & Lucas" onerror="this.style.display='none'" class="w-full h-full object-cover scale-110">
+            </div>
+            <div class="font-serif text-3xl sm:text-4xl text-floral-gold tracking-wide" id="footer-names">
+                Noami & Lucas
+            </div>
+            <p class="text-xs uppercase tracking-widest text-floral-amber font-semibold">12 . 02 . 2027</p>
+            <p class="text-sm text-white/70 max-w-md">
+                Feito com amor para celebrar o início da nossa família ao lado das pessoas mais importantes das nossas vidas.
+            </p>
+            <div class="w-20 h-px bg-white/15"></div>
+            <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-white/75">
+                <a href="#inicio" class="hover:text-floral-gold transition-colors">Início</a>
+                <a href="#historia" class="hover:text-floral-gold transition-colors">História</a>
+                <a href="#presentes" class="hover:text-floral-gold transition-colors">Presentes</a>
+                <a href="#rsvp" class="hover:text-floral-gold transition-colors">RSVP</a>
+                <!-- Botão Discreto Modo Noivos -->
+                <button id="open-admin-btn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-floral-gold transition-all">
+                    <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+                    Modo Noivos / Personalizar
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL DE PRESENTE VIA PIX ==================== -->
+    <div id="pix-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl border border-floral-amber/40 max-h-[92vh] overflow-y-auto">
+            <button id="close-pix-modal" aria-label="Fechar" class="absolute top-5 right-5 p-2 rounded-full text-floral-charcoal/60 hover:bg-floral-ivory hover:text-floral-magenta transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="text-center space-y-2 mb-5">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-floral-magenta/10 text-floral-magenta text-xs font-semibold">
+                    <i data-lucide="gift" class="w-3.5 h-3.5"></i> Presente via Pix
+                </span>
+                <h3 id="modal-gift-title" class="font-serif text-2xl sm:text-3xl font-semibold text-floral-wine">Cota Lua de Mel</h3>
+                <p id="modal-gift-desc" class="text-xs sm:text-sm text-floral-charcoal/70">Contribuição especial para nossa viagem.</p>
+            </div>
+
+            <!-- Valor (Fixo ou Editável para Contribuição Livre) -->
+            <div class="bg-floral-cream rounded-2xl p-4 border border-floral-amber/40 text-center mb-5">
+                <span class="text-xs uppercase tracking-wider text-floral-charcoal/60 block mb-1">Valor do Presente</span>
+                <div id="modal-fixed-price-box" class="font-serif text-3xl font-bold text-floral-magenta">
+                    R$ 250,00
+                </div>
+                <div id="modal-custom-price-box" class="hidden">
+                    <div class="flex items-center justify-center gap-1">
+                        <span class="font-serif text-2xl font-bold text-floral-magenta">R$</span>
+                        <input type="number" id="custom-pix-amount" min="1" step="1" value="150" class="w-32 text-center font-serif text-3xl font-bold text-floral-magenta bg-white border border-floral-amber/50 rounded-xl px-2 py-1 focus:outline-none focus:border-floral-magenta">
+                    </div>
+                </div>
+            </div>
+
+            <!-- QR Code Pix -->
+            <div class="flex flex-col items-center justify-center mb-5">
+                <div class="p-3 bg-white rounded-2xl border-2 border-floral-amber/45 shadow-sm">
+                    <div id="pix-qrcode-container" class="w-36 h-36 flex items-center justify-center"></div>
+                </div>
+                <span class="text-[11px] text-floral-charcoal/60 mt-2">Escaneie o QR Code no app do seu banco ou copie a chave abaixo</span>
+            </div>
+
+            <!-- Chave Pix Copiável -->
+            <div class="space-y-1.5 mb-5">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-floral-wine/80">Chave Pix (<span id="modal-pix-type">E-mail</span>)</label>
+                <div class="flex items-center gap-2">
+                    <input type="text" id="modal-pix-key-input" readonly value="noamielucas.casamento@pix.com.br" class="w-full px-3.5 py-2.5 rounded-xl bg-floral-cream border border-floral-amber/40 text-xs sm:text-sm font-mono text-floral-charcoal select-all focus:outline-none">
+                    <button type="button" id="copy-pix-btn" class="px-4 py-2.5 rounded-xl bg-floral-olive text-white text-xs sm:text-sm font-medium hover:bg-floral-moss transition-all shrink-0 flex items-center gap-1.5 shadow-sm">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span id="copy-pix-label">Copiar</span>
+                    </button>
+                </div>
+                <p id="copy-feedback" class="hidden text-xs font-medium text-floral-olive flex items-center gap-1 pt-1">
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i> Chave Pix copiada com sucesso!
+                </p>
+            </div>
+
+            <!-- Formulário de Recado ao Presentear -->
+            <form id="gift-message-form" class="space-y-3 pt-3 border-t border-floral-amber/25">
+                <p class="text-xs font-semibold text-floral-wine">Deixe seu nome e um recado para os noivos:</p>
+                <input type="text" id="gift-sender-name" required placeholder="Seu nome (Ex: Tia Helena)" class="w-full px-3.5 py-2.5 rounded-xl bg-floral-cream border border-floral-amber/40 text-sm focus:outline-none focus:border-floral-magenta">
+                <textarea id="gift-sender-message" required rows="2" placeholder="Escreva uma mensagem carinhosa..." class="w-full px-3.5 py-2 rounded-xl bg-floral-cream border border-floral-amber/40 text-sm focus:outline-none focus:border-floral-magenta"></textarea>
+                <button type="submit" class="w-full py-3 rounded-full bg-orchid-gradient text-white text-sm font-medium hover:opacity-95 transition-all shadow-md">
+                    Confirmar Presente & Publicar Recado
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL LIGHTBOX DA GALERIA ==================== -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <button id="close-lightbox-btn" aria-label="Fechar Visualização" class="absolute top-5 right-5 p-3 rounded-full bg-white/15 text-white hover:bg-white/25 transition-colors">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <div class="max-w-4xl w-full flex flex-col items-center space-y-4">
+            <img id="lightbox-img" src="" alt="Foto ampliada" class="max-h-[78vh] w-auto rounded-2xl shadow-2xl object-contain">
+            <p id="lightbox-caption" class="font-serif italic text-xl text-white/90 text-center"></p>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL MODO NOIVOS / PERSONALIZAR ==================== -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 relative shadow-2xl border border-floral-amber/40 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 mb-6 border-b border-floral-amber/25">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-floral-magenta/10 text-floral-magenta flex items-center justify-center">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-2xl font-semibold text-floral-wine">Painel dos Noivos</h3>
+                        <p class="text-xs text-floral-charcoal/65">Personalize as informações do site e acompanhe os convidados</p>
+                    </div>
+                </div>
+                <button id="close-admin-modal" class="p-2 rounded-full text-floral-charcoal/60 hover:bg-floral-ivory">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Abas do Painel -->
+            <div class="flex gap-2 mb-6">
+                <button type="button" data-admin-tab="settings" class="admin-tab-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-floral-magenta text-white">
+                    Editar Dados & Pix
+                </button>
+                <button type="button" data-admin-tab="rsvps" class="admin-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-floral-ivory text-floral-charcoal">
+                    Lista de Presença (<span id="admin-rsvp-count">0</span>)
+                </button>
+            </div>
+
+            <!-- Aba 1: Configurações -->
+            <form id="admin-settings-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-floral-wine/80 mb-1">Nome da Noiva</label>
+                        <input type="text" id="cfg-bride" class="w-full px-3.5 py-2.5 rounded-xl border border-floral-amber/40 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-floral-wine/80 mb-1">Nome do Noivo</label>
+                        <input type="text" id="cfg-groom" class="w-full px-3.5 py-2.5 rounded-xl border border-floral-amber/40 text-sm">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-floral-wine/80 mb-1">Data e Hora do Casamento</label>
+                        <input type="datetime-local" id="cfg-date" class="w-full px-3.5 py-2.5 rounded-xl border border-floral-amber/40 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-floral-wine/80 mb-1">Local Resumido (Topo)</label>
+                        <input type="text" id="cfg-short-location" class="w-full px-3.5 py-2.5 rounded-xl border border-floral-amber/40 text-sm">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-floral-wine/80 mb-1">Tipo da Chave Pix</label>
+                        <select id="cfg-pix-type" class="w-full px-3.5 py-2.5 rounded-xl border border-floral-amber/40 text-sm bg-white">
+                            <option value="E-mail">E-mail</option>
+                            <option value="CPF">CPF</option>
+                            <option value="Telefone">Telefone</option>
+                            <option value="Chave Aleatória">Chave Aleatória</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-floral-wine/80 mb-1">Chave Pix Real dos Noivos</label>
+                        <input type="text" id="cfg-pix-key" class="w-full px-3.5 py-2.5 rounded-xl border border-floral-amber/40 text-sm font-mono">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-floral-wine/80 mb-1">Endereço Completo da Cerimônia/Recepção</label>
+                    <input type="text" id="cfg-full-address" class="w-full px-3.5 py-2.5 rounded-xl border border-floral-amber/40 text-sm">
+                </div>
+
+                <div class="pt-3 flex justify-end gap-3">
+                    <button type="submit" class="px-6 py-3 rounded-full bg-floral-olive text-white text-sm font-medium hover:bg-floral-moss transition-all shadow-sm">
+                        Salvar Alterações
+                    </button>
+                </div>
+            </form>
+
+            <!-- Aba 2: Lista de Confirmações (RSVP) -->
+            <div id="admin-rsvps-panel" class="hidden space-y-4">
+                <div class="grid grid-cols-2 gap-3 bg-floral-cream p-4 rounded-2xl border border-floral-amber/35">
+                    <div>
+                        <span class="text-xs text-floral-charcoal/60 block">Confirmados (Sim)</span>
+                        <span id="stat-confirmed-people" class="font-serif text-2xl font-bold text-floral-olive">0 pessoas</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-floral-charcoal/60 block">Respostas Recebidas</span>
+                        <span id="stat-total-responses" class="font-serif text-2xl font-bold text-floral-magenta">0 famílias</span>
+                    </div>
+                </div>
+
+                <div id="admin-rsvp-list" class="space-y-3 max-h-72 overflow-y-auto pr-1">
+                    <!-- Renderizado via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast de Notificação Elegante -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-floral-wine text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 border border-floral-amber/40 text-sm">
+            <i data-lucide="heart" class="w-4 h-4 text-floral-amber fill-floral-amber"></i>
+            <span id="toast-message">Ação concluída com sucesso!</span>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPT DA APLICAÇÃO ==================== -->
+    <script>
+        // Inicializar ícones Lucide
+        lucide.initIcons();
+
+        // ==================== ESTADO INICIAL DO CASAMENTO (12.02.2027) ====================
+        const weddingState = {
+            bride: 'Noami',
+            groom: 'Lucas',
+            dateISO: '2027-02-12T16:30',
+            shortLocation: 'Jardim das Orquídeas, Fortaleza - CE',
+            venueName: 'Espaço Jardim das Orquídeas',
+            fullAddress: 'Av. das Flores Nobres, 1450 — Jardim Botânico, Fortaleza - CE',
+            pixType: 'E-mail',
+            pixKey: 'noamielucas.casamento@pix.com.br',
+            gifts: [
+                {
+                    id: 1,
+                    title: 'Cota Lua de Mel nas Maldivas',
+                    category: 'lua-de-mel',
+                    price: 450,
+                    icon: 'plane',
+                    color: 'text-floral-magenta bg-floral-magenta/10',
+                    description: 'Ajude os noivos a brindarem o início da vida a dois em águas cristalinas.'
+                },
+                {
+                    id: 2,
+                    title: 'Jantar Romântico à Luz de Velas',
+                    category: 'lua-de-mel',
+                    price: 220,
+                    icon: 'utensils',
+                    color: 'text-floral-orange bg-floral-orange/15',
+                    description: 'Uma noite gastronômica inesquecível durante a viagem de lua de mel.'
+                },
+                {
+                    id: 3,
+                    title: 'Jogo de Panelas Cerâmica Terracota',
+                    category: 'casa',
+                    price: 380,
+                    icon: 'flame',
+                    color: 'text-floral-terracotta bg-floral-terracotta/15',
+                    description: 'Para prepararmos receitas deliciosas e recebermos vocês em nossa casa.'
+                },
+                {
+                    id: 4,
+                    title: 'Cafeteira Expresso Gourmet',
+                    category: 'casa',
+                    price: 290,
+                    icon: 'coffee',
+                    color: 'text-floral-wine bg-floral-wine/10',
+                    description: 'Garantindo manhãs cheias de energia e aroma de café fresco.'
+                },
+                {
+                    id: 5,
+                    title: 'Curso de Culinária para o Noivo',
+                    category: 'divertidos',
+                    price: 150,
+                    icon: 'chef-hat',
+                    color: 'text-floral-burnt bg-floral-amber/20',
+                    description: 'Investimento estratégico para a felicidade eterna da noiva!'
+                },
+                {
+                    id: 6,
+                    title: 'Paciência Extra no Primeiro Ano',
+                    category: 'divertidos',
+                    price: 120,
+                    icon: 'sparkles',
+                    color: 'text-floral-plum bg-floral-orchid/20',
+                    description: 'Cota simbólica para decidir onde jantar sem demorar duas horas.'
+                },
+                {
+                    id: 7,
+                    title: 'Enxoval Cama & Banho Algodão Egípcio',
+                    category: 'casa',
+                    price: 310,
+                    icon: 'home',
+                    color: 'text-floral-olive bg-floral-olive/15',
+                    description: 'Conforto e maciez para o quarto do novo casal.'
+                },
+                {
+                    id: 8,
+                    title: 'Contribuição Livre com Amor',
+                    category: 'lua-de-mel',
+                    price: 0, // 0 indica valor livre editável
+                    icon: 'heart-handshake',
+                    color: 'text-floral-petrol bg-floral-slate/15',
+                    description: 'Escolha o valor que desejar para nos abençoar nesta nova fase.'
+                }
+            ],
+            // Fotos iniciais estilizadas exatamente com os tons da paleta fornecida
+            gallery: [
+                {
+                    id: 101,
+                    caption: 'Ensaio Pré-Wedding no Jardim das Orquídeas',
+                    svgBg: 'linear-gradient(135deg, #7B0D3E 0%, #C40D5E 55%, #F2434C 100%)',
+                    motif: 'lily'
+                },
+                {
+                    id: 102,
+                    caption: 'O Pôr do Sol Dourado do Nosso Noivado',
+                    svgBg: 'linear-gradient(135deg, #D63218 0%, #F37216 55%, #F29F28 100%)',
+                    motif: 'rings'
+                },
+                {
+                    id: 103,
+                    caption: 'Caminhando Juntos Rumo a 12.02.2027',
+                    svgBg: 'linear-gradient(135deg, #424A16 0%, #5C6B2C 55%, #8AA88E 100%)',
+                    motif: 'arch'
+                },
+                {
+                    id: 104,
+                    caption: 'Flores & Cores do Grande Dia',
+                    svgBg: 'linear-gradient(135deg, #C40D5E 0%, #E977BF 55%, #F7C45F 100%)',
+                    motif: 'bouquet'
+                },
+                {
+                    id: 105,
+                    caption: 'Sorrisos que Contam Nossa História',
+                    svgBg: 'linear-gradient(135deg, #4E0B0E 0%, #7B0D3E 60%, #D6767B 100%)',
+                    motif: 'hearts'
+                },
+                {
+                    id: 106,
+                    caption: 'Brindando o Amor Eterno',
+                    svgBg: 'linear-gradient(135deg, #144652 0%, #487696 55%, #F29F28 100%)',
+                    motif: 'toast'
+                }
+            ],
+            rsvps: [
+                {
+                    name: 'Beatriz & Carlos Mendes',
+                    phone: '(85) 99812-3456',
+                    attending: 'Sim',
+                    guests: 2,
+                    notes: 'Estaremos lá no dia 12.02.2027 na primeira fila! Felicidades mil!'
+                },
+                {
+                    name: 'Dona Helena Costa',
+                    phone: '(85) 98765-4321',
+                    attending: 'Sim',
+                    guests: 3,
+                    notes: 'Que Deus abençoe grandemente essa união.'
+                }
+            ],
+            messages: [
+                {
+                    author: 'Tia Clara & Família',
+                    tag: 'Presente: Jantar Romântico',
+                    text: 'Ver o amor de vocês florescer é uma alegria imensa. Que o lar de vocês seja sempre colorido de paz, respeito e cumplicidade!',
+                    date: 'Hoje'
+                },
+                {
+                    author: 'Rafael & Juliana',
+                    tag: 'Presença Confirmada',
+                    text: 'Contando os dias para 12 de Fevereiro de 2027! Preparem a pista de dança!',
+                    date: 'Ontem'
+                },
+                {
+                    author: 'Madrinha Camila',
+                    tag: 'Presente: Cota Lua de Mel',
+                    text: 'Noami e Lucas, vocês foram feitos um para o outro. Aproveitem cada segundo dessa jornada linda!',
+                    date: 'Há 2 dias'
+                }
+            ]
+        };
+
+        // ==================== UTILITÁRIOS DE UI ====================
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        function formatCurrency(val) {
+            return Number(val).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function formatDatePTBR(isoString) {
+            const d = new Date(isoString);
+            if (isNaN(d.getTime())) return '12 de Fevereiro de 2027';
+            return d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+        }
+
+        // ==================== ATUALIZAR INTERFACE COM ESTADO ====================
+        function syncWeddingUI() {
+            const coupleText = `${weddingState.bride} & ${weddingState.groom}`;
+            const monogramText = `${weddingState.bride.charAt(0).toUpperCase()} | ${weddingState.groom.charAt(0).toUpperCase()}`;
+
+            document.getElementById('nav-monogram').textContent = monogramText;
+            document.getElementById('hero-couple-names').innerHTML = `${weddingState.bride} <span class="font-normal italic text-floral-magenta">&</span> ${weddingState.groom}`;
+            document.getElementById('footer-names').textContent = coupleText;
+            document.getElementById('hero-date-display').textContent = formatDatePTBR(weddingState.dateISO);
+            document.getElementById('hero-location-display').textContent = weddingState.shortLocation;
+            document.getElementById('event-venue-address').textContent = weddingState.fullAddress;
+            document.getElementById('event-map-link').href = `https://maps.google.com/?q=${encodeURIComponent(weddingState.fullAddress)}`;
+        }
+
+        // ==================== CONTAGEM REGRESSIVA EM TEMPO REAL ====================
+        function updateCountdown() {
+            const target = new Date(weddingState.dateISO).getTime();
+            const now = Date.now();
+            const diff = target - now;
+
+            if (diff <= 0) {
+                document.getElementById('cd-days').textContent = '00';
+                document.getElementById('cd-hours').textContent = '00';
+                document.getElementById('cd-minutes').textContent = '00';
+                document.getElementById('cd-seconds').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+
+        // ==================== RENDERIZAR GALERIA DE FOTOS ====================
+        function getMotifSVG(motif) {
+            const icons = {
+                lily: `<svg class="w-20 h-20 text-white/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M32 8C24 20 16 28 16 38C16 46.8 23.2 54 32 54C40.8 54 48 46.8 48 38C48 28 40 20 32 8Z"/><path d="M32 54V22M32 36L22 28M32 32L42 24"/></svg>`,
+                rings: `<svg class="w-20 h-20 text-white/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="25" cy="36" r="13"/><circle cx="39" cy="36" r="13"/><path d="M39 23L43 16L35 16L39 23Z"/></svg>`,
+                arch: `<svg class="w-20 h-20 text-white/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 54V28C16 19.2 23.2 12 32 12C40.8 12 48 19.2 48 28V54"/><path d="M12 54H52"/><circle cx="32" cy="12" r="3"/></svg>`,
+                bouquet: `<svg class="w-20 h-20 text-white/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 34L32 54L42 34"/><circle cx="24" cy="24" r="7"/><circle cx="40" cy="24" r="7"/><circle cx="32" cy="18" r="7"/></svg>`,
+                hearts: `<svg class="w-20 h-20 text-white/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M32 50C32 50 12 37 12 23C12 17 17 12 23 12C27 12 30 14 32 17C34 14 37 12 41 12C47 12 52 17 52 23C52 37 32 50 32 50Z"/></svg>`,
+                toast: `<svg class="w-20 h-20 text-white/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 14H28L26 30C25.5 34 22 36 18 35C14 34 12.5 30 13 26L18 14Z"/><path d="M46 14H36L38 30C38.5 34 42 36 46 35C50 34 51.5 30 51 26L46 14Z"/><path d="M19 35L16 50M11 50H21M45 35L48 50M43 50H53"/></svg>`
+            };
+            return icons[motif] || icons.lily;
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid');
+            grid.innerHTML = '';
+
+            weddingState.gallery.forEach((item) => {
+                const card = document.createElement('div');
+                card.className = 'group relative rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer aspect-[4/3] border border-floral-amber/35';
+
+                if (item.imageUrl) {
+                    card.innerHTML = `
+                        <img src="${item.imageUrl}" alt="${item.caption}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-90 flex items-end p-5">
+                            <p class="font-serif italic text-lg text-white">${item.caption}</p>
+                        </div>
+                    `;
+                } else {
+                    card.style.background = item.svgBg;
+                    card.innerHTML = `
+                        <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative">
+                            <div class="mb-3 transform group-hover:scale-110 transition-transform duration-500">
+                                ${getMotifSVG(item.motif)}
+                            </div>
+                            <span class="text-xs uppercase tracking-widest text-white/85 font-medium mb-1">${weddingState.bride} & ${weddingState.groom}</span>
+                            <p class="font-serif italic text-xl text-white drop-shadow-sm">${item.caption}</p>
+                            <span class="mt-3 inline-flex items-center gap-1 text-[11px] bg-white/20 backdrop-blur-sm text-white px-3 py-1 rounded-full">
+                                <i data-lucide="maximize-2" class="w-3 h-3"></i> Ampliar
+                            </span>
+                        </div>
+                    `;
+                }
+
+                card.addEventListener('click', () => openLightbox(item));
+                grid.appendChild(card);
+            });
+            lucide.initIcons();
+        }
+
+        // Upload de nova foto na galeria
+        document.getElementById('upload-gallery-photo').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                weddingState.gallery.unshift({
+                    id: Date.now(),
+                    caption: file.name.replace(/\.[^/.]+$/, "") || 'Momento Especial',
+                    imageUrl: event.target.result
+                });
+                renderGallery();
+                showToast('Foto adicionada à galeria com sucesso!');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function openLightbox(item) {
+            const modal = document.getElementById('lightbox-modal');
+            const img = document.getElementById('lightbox-img');
+            const caption = document.getElementById('lightbox-caption');
+
+            if (item.imageUrl) {
+                img.src = item.imageUrl;
+            } else {
+                const svgData = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+                    <defs>
+                        <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#7B0D3E"/>
+                            <stop offset="50%" stop-color="#C40D5E"/>
+                            <stop offset="100%" stop-color="#F37216"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="800" height="600" fill="url(#g)"/>
+                    <rect x="30" y="30" width="740" height="540" rx="24" fill="none" stroke="#F7C45F" stroke-opacity="0.85" stroke-width="3"/>
+                    <text x="400" y="275" font-family="Georgia, serif" font-size="48" fill="#FFFFFF" text-anchor="middle">${weddingState.bride} &amp; ${weddingState.groom}</text>
+                    <text x="400" y="330" font-family="Georgia, serif" font-style="italic" font-size="25" fill="#FAF6F0" text-anchor="middle">${item.caption}</text>
+                    <text x="400" y="385" font-family="sans-serif" font-size="16" letter-spacing="4" fill="#F7C45F" text-anchor="middle">12 . 02 . 2027</text>
+                </svg>`;
+                img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgData);
+            }
+
+            caption.textContent = item.caption;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        document.getElementById('close-lightbox-btn').addEventListener('click', () => {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        });
+
+        // ==================== RENDERIZAR LISTA DE PRESENTES & MODAL PIX ====================
+        let currentFilter = 'todos';
+        let activeGift = null;
+
+        function renderGifts() {
+            const grid = document.getElementById('gifts-grid');
+            grid.innerHTML = '';
+
+            const filtered = currentFilter === 'todos'
+                ? weddingState.gifts
+                : weddingState.gifts.filter(g => g.category === currentFilter);
+
+            filtered.forEach(gift => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-3xl p-6 gold-border-subtle shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between space-y-5';
+
+                const priceDisplay = gift.price > 0 ? formatCurrency(gift.price) : 'Valor Livre';
+
+                card.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl ${gift.color} flex items-center justify-center">
+                            <i data-lucide="${gift.icon}" class="w-6 h-6"></i>
+                        </div>
+                        <div class="space-y-1.5">
+                            <h3 class="font-serif text-xl font-semibold text-floral-wine leading-snug">${gift.title}</h3>
+                            <p class="text-xs text-floral-charcoal/70 leading-relaxed">${gift.description}</p>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-floral-amber/20 space-y-3">
+                        <div class="flex items-baseline justify-between">
+                            <span class="text-xs text-floral-charcoal/60">Cota Pix</span>
+                            <span class="font-serif text-2xl font-bold text-floral-magenta">${priceDisplay}</span>
+                        </div>
+                        <button type="button" class="open-pix-btn w-full py-3 rounded-full bg-floral-cream border border-floral-magenta/30 hover:bg-orchid-gradient text-floral-magenta hover:text-white font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="gift" class="w-4 h-4"></i>
+                            Presentear
+                        </button>
+                    </div>
+                `;
+
+                card.querySelector('.open-pix-btn').addEventListener('click', () => openPixModal(gift));
+                grid.appendChild(card);
+            });
+            lucide.initIcons();
+        }
+
+        // Filtros de Presentes
+        document.querySelectorAll('.gift-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.gift-filter-btn').forEach(b => {
+                    b.classList.remove('bg-floral-magenta', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-white', 'text-floral-charcoal', 'border', 'border-floral-amber/40');
+                });
+                btn.classList.add('bg-floral-magenta', 'text-white', 'shadow-sm');
+                btn.classList.remove('bg-white', 'text-floral-charcoal', 'border', 'border-floral-amber/40');
+                currentFilter = btn.dataset.filter;
+                renderGifts();
+            });
+        });
+
+        // Gerar QR Code visual no Modal Pix
+        function renderPixQRCode(payloadText) {
+            const container = document.getElementById('pix-qrcode-container');
+            container.innerHTML = '';
+            try {
+                new QRCode(container, {
+                    text: payloadText,
+                    width: 140,
+                    height: 140,
+                    colorDark: '#4E0B0E',
+                    colorLight: '#FFFFFF',
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+            } catch (err) {
+                container.innerHTML = `<div class="text-xs text-center text-floral-charcoal/60 p-2">QR Code Pix<br>${weddingState.pixKey}</div>`;
+            }
+        }
+
+        function openPixModal(gift) {
+            activeGift = gift;
+            document.getElementById('modal-gift-title').textContent = gift.title;
+            document.getElementById('modal-gift-desc').textContent = gift.description;
+            document.getElementById('modal-pix-type').textContent = weddingState.pixType;
+            document.getElementById('modal-pix-key-input').value = weddingState.pixKey;
+            document.getElementById('copy-feedback').classList.add('hidden');
+            document.getElementById('copy-pix-label').textContent = 'Copiar';
+
+            const fixedBox = document.getElementById('modal-fixed-price-box');
+            const customBox = document.getElementById('modal-custom-price-box');
+
+            if (gift.price > 0) {
+                fixedBox.classList.remove('hidden');
+                customBox.classList.add('hidden');
+                fixedBox.textContent = formatCurrency(gift.price);
+            } else {
+                fixedBox.classList.add('hidden');
+                customBox.classList.remove('hidden');
+            }
+
+            renderPixQRCode(`PIX:${weddingState.pixKey}|PRESENTE:${gift.title}`);
+
+            const modal = document.getElementById('pix-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        document.getElementById('close-pix-modal').addEventListener('click', () => {
+            const modal = document.getElementById('pix-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        });
+
+        // Copiar Chave Pix usando document.execCommand('copy') conforme diretrizes de compatibilidade
+        document.getElementById('copy-pix-btn').addEventListener('click', () => {
+            const input = document.getElementById('modal-pix-key-input');
+            input.select();
+            input.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                document.getElementById('copy-feedback').classList.remove('hidden');
+                document.getElementById('copy-pix-label').textContent = 'Copiado!';
+                showToast('Chave Pix copiada para a área de transferência!');
+            } catch (err) {
+                showToast('Selecione a chave acima para copiar.');
+            }
+        });
+
+        // Enviar recado após presentear
+        document.getElementById('gift-message-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const sender = document.getElementById('gift-sender-name').value.trim();
+            const msg = document.getElementById('gift-sender-message').value.trim();
+            if (!sender || !msg) return;
+
+            weddingState.messages.unshift({
+                author: sender,
+                tag: `Presente: ${activeGift ? activeGift.title : 'Mimo aos Noivos'}`,
+                text: msg,
+                date: 'Agora mesmo'
+            });
+
+            renderMessages();
+            e.target.reset();
+            document.getElementById('pix-modal').classList.add('hidden');
+            document.getElementById('pix-modal').classList.remove('flex');
+            showToast('Muito obrigado pelo presente e pelo carinho!');
+        });
+
+        // ==================== CONFIRMAÇÃO DE PRESENÇA (RSVP) ====================
+        const attendingRadios = document.querySelectorAll('input[name="rsvp-attending"]');
+        attendingRadios.forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const wrapper = document.getElementById('guests-count-wrapper');
+                if (e.target.value === 'Não') {
+                    wrapper.classList.add('opacity-40', 'pointer-events-none');
+                } else {
+                    wrapper.classList.remove('opacity-40', 'pointer-events-none');
+                }
+            });
+        });
+
+        document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('rsvp-name').value.trim();
+            const phone = document.getElementById('rsvp-phone').value.trim();
+            const attending = document.querySelector('input[name="rsvp-attending"]:checked').value;
+            const guests = attending === 'Sim' ? Number(document.getElementById('rsvp-guests').value) : 0;
+            const notes = document.getElementById('rsvp-notes').value.trim();
+
+            weddingState.rsvps.unshift({ name, phone, attending, guests, notes });
+
+            if (notes) {
+                weddingState.messages.unshift({
+                    author: name,
+                    tag: attending === 'Sim' ? 'Presença Confirmada' : 'Mensagem aos Noivos',
+                    text: notes,
+                    date: 'Agora mesmo'
+                });
+                renderMessages();
+            }
+
+            // Exibir comprovante amigável
+            document.getElementById('rsvp-form').classList.add('hidden');
+            const receipt = document.getElementById('rsvp-receipt');
+            receipt.classList.remove('hidden');
+
+            document.getElementById('receipt-name').textContent = name;
+            document.getElementById('receipt-status').textContent = attending === 'Sim' ? 'Confirmado com Alegria!' : 'Não poderá comparecer';
+            document.getElementById('receipt-guests').textContent = attending === 'Sim' ? `${guests} pessoa(s)` : '—';
+            document.getElementById('receipt-subtitle').textContent = attending === 'Sim'
+                ? 'Seu lugar está reservado em nossa celebração. Nos vemos no altar!'
+                : 'Sentiremos sua falta, mas agradecemos imensamente pelo carinho!';
+
+            updateAdminRSVPList();
+            showToast('Confirmação de presença enviada!');
+        });
+
+        document.getElementById('rsvp-new-btn').addEventListener('click', () => {
+            document.getElementById('rsvp-form').reset();
+            document.getElementById('rsvp-form').classList.remove('hidden');
+            document.getElementById('rsvp-receipt').classList.add('hidden');
+            document.getElementById('guests-count-wrapper').classList.remove('opacity-40', 'pointer-events-none');
+        });
+
+        // ==================== RENDERIZAR MURAL DE RECADOS ====================
+        function renderMessages() {
+            const wall = document.getElementById('messages-wall');
+            wall.innerHTML = '';
+
+            weddingState.messages.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-3xl p-6 gold-border-subtle shadow-sm flex flex-col justify-between space-y-4';
+                card.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="inline-block px-3 py-1 rounded-full bg-floral-magenta/10 text-floral-magenta text-[11px] font-semibold">
+                                ${item.tag}
+                            </span>
+                            <span class="text-[11px] text-floral-charcoal/50">${item.date}</span>
+                        </div>
+                        <p class="font-serif italic text-lg text-floral-charcoal/90 leading-relaxed">
+                            "${item.text}"
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-floral-amber/20 flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-full bg-floral-olive/15 text-floral-olive flex items-center justify-center font-serif font-bold text-sm">
+                            ${item.author.charAt(0).toUpperCase()}
+                        </div>
+                        <span class="text-xs font-semibold text-floral-wine">${item.author}</span>
+                    </div>
+                `;
+                wall.appendChild(card);
+            });
+        }
+
+        // ==================== MODO NOIVOS / PERSONALIZAR ====================
+        function updateAdminRSVPList() {
+            const list = document.getElementById('admin-rsvp-list');
+            list.innerHTML = '';
+
+            let confirmedPeople = 0;
+            weddingState.rsvps.forEach(r => {
+                if (r.attending === 'Sim') confirmedPeople += r.guests;
+
+                const row = document.createElement('div');
+                row.className = 'p-3.5 rounded-2xl bg-white border border-floral-gold/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs';
+                row.innerHTML = `
+                    <div>
+                        <p class="font-semibold text-floral-charcoal text-sm">${r.name}</p>
+                        <p class="text-floral-charcoal/65">${r.phone} ${r.notes ? '• "' + r.notes + '"' : ''}</p>
+                    </div>
+                    <span class="self-start sm:self-center px-3 py-1 rounded-full font-semibold ${r.attending === 'Sim' ? 'bg-floral-sage/15 text-floral-sageDark' : 'bg-floral-coral/15 text-floral-coral'}">
+                        ${r.attending === 'Sim' ? `Sim (${r.guests} pess.)` : 'Não vai'}
+                    </span>
+                `;
+                list.appendChild(row);
+            });
+
+            document.getElementById('admin-rsvp-count').textContent = weddingState.rsvps.length;
+            document.getElementById('stat-confirmed-people').textContent = `${confirmedPeople} pessoas`;
+            document.getElementById('stat-total-responses').textContent = `${weddingState.rsvps.length} respostas`;
+        }
+
+        document.getElementById('open-admin-btn').addEventListener('click', () => {
+            document.getElementById('cfg-bride').value = weddingState.bride;
+            document.getElementById('cfg-groom').value = weddingState.groom;
+            document.getElementById('cfg-date').value = weddingState.dateISO;
+            document.getElementById('cfg-short-location').value = weddingState.shortLocation;
+            document.getElementById('cfg-pix-type').value = weddingState.pixType;
+            document.getElementById('cfg-pix-key').value = weddingState.pixKey;
+            document.getElementById('cfg-full-address').value = weddingState.fullAddress;
+
+            updateAdminRSVPList();
+            const modal = document.getElementById('admin-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        });
+
+        document.getElementById('close-admin-modal').addEventListener('click', () => {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        });
+
+        // Abas do Painel dos Noivos
+        document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.admin-tab-btn').forEach(b => {
+                    b.classList.remove('bg-floral-magenta', 'text-white');
+                    b.classList.add('bg-floral-blush', 'text-floral-charcoal');
+                });
+                btn.classList.add('bg-floral-magenta', 'text-white');
+                btn.classList.remove('bg-floral-blush', 'text-floral-charcoal');
+
+                const tab = btn.dataset.adminTab;
+                if (tab === 'settings') {
+                    document.getElementById('admin-settings-form').classList.remove('hidden');
+                    document.getElementById('admin-rsvps-panel').classList.add('hidden');
+                } else {
+                    document.getElementById('admin-settings-form').classList.add('hidden');
+                    document.getElementById('admin-rsvps-panel').classList.remove('hidden');
+                }
+            });
+        });
+
+        // Salvar alterações dos noivos
+        document.getElementById('admin-settings-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            weddingState.bride = document.getElementById('cfg-bride').value.trim() || 'Noami';
+            weddingState.groom = document.getElementById('cfg-groom').value.trim() || 'Lucas';
+            weddingState.dateISO = document.getElementById('cfg-date').value || weddingState.dateISO;
+            weddingState.shortLocation = document.getElementById('cfg-short-location').value.trim();
+            weddingState.pixType = document.getElementById('cfg-pix-type').value;
+            weddingState.pixKey = document.getElementById('cfg-pix-key').value.trim();
+            weddingState.fullAddress = document.getElementById('cfg-full-address').value.trim();
+
+            syncWeddingUI();
+            updateCountdown();
+            renderGallery();
+
+            const modal = document.getElementById('admin-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            showToast('Configurações do casamento atualizadas!');
+        });
+
+        // Menu Mobile Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Fechar modais ao clicar fora do conteúdo
+        ['pix-modal', 'lightbox-modal', 'admin-modal'].forEach(id => {
+            const el = document.getElementById(id);
+            el.addEventListener('click', (e) => {
+                if (e.target === el) {
+                    el.classList.add('hidden');
+                    el.classList.remove('flex');
+                }
+            });
+        });
+
+        // Inicialização geral
+        window.addEventListener('DOMContentLoaded', () => {
+            syncWeddingUI();
+            updateCountdown();
+            renderGallery();
+            renderGifts();
+            renderMessages();
+        });
+    </script>
+</body>
+</html>
