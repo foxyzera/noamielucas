@@ -211,7 +211,7 @@
                 </div>
                 <div class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-floral-sage/40">
                     <i data-lucide="map-pin" class="w-5 h-5 text-floral-olive"></i>
-                    <span id="hero-location-display">Jardim das Orquídeas, Fortaleza - CE</span>
+                    <span id="hero-location-display">Local a definir, Tauá - CE</span>
                 </div>
             </div>
 
@@ -778,7 +778,7 @@
             venueName: 'Espaço Jardim das Orquídeas',
             fullAddress: 'Av. das Flores Nobres, 1450 — Jardim Botânico, Fortaleza - CE',
             pixType: 'E-mail',
-            pixKey: 'noamielucas.casamento@pix.com.br',
+            pixKey: 'cicerotauacee2014@gmail.com',
             gifts: [
                 {
                     id: 1,
@@ -1150,12 +1150,62 @@
             });
         });
 
-        function renderPixQRCode(payloadText) {
+        // Gerador oficial de payload Pix (Padrão Banco Central / EMV BR Code)
+        function gerarPayloadPix(chave, nomeRecebedor, cidade, valor, txid = 'CASAMENTO') {
+            const formatField = (id, val) => {
+                const str = String(val);
+                return id + String(str.length).padStart(2, '0') + str;
+            };
+            const normalize = (str, max) => str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9 ]/g, '').toUpperCase().substring(0, max);
+
+            const nomeLimpo = normalize(nomeRecebedor || 'NOAMI E LUCAS', 25);
+            const cidadeLimpa = normalize(cidade || 'TAUA', 15);
+            const txidLimpo = normalize(txid, 25) || '***';
+            const valorNumerico = parseFloat(String(valor).replace(',', '.'));
+
+            const merchantAccount = formatField('00', 'br.gov.bcb.pix') + formatField('01', chave.trim());
+            
+            let payload = formatField('00', '01'); // 00: Payload Format Indicator
+            payload += formatField('01', valorNumerico > 0 ? '12' : '11'); // 01: Point of Initiation Method (12 = valor fixo/único, 11 = valor livre)
+            payload += formatField('26', merchantAccount); // 26: Merchant Account
+            payload += formatField('52', '0000'); // 52: MCC
+            payload += formatField('53', '986'); // 53: Moeda (BRL)
+
+            // 54: Valor da transação (obrigatório vir antes do campo 58)
+            if (!isNaN(valorNumerico) && valorNumerico > 0) {
+                payload += formatField('54', valorNumerico.toFixed(2));
+            }
+
+            payload += formatField('58', 'BR'); // 58: País
+            payload += formatField('59', nomeLimpo); // 59: Nome
+            payload += formatField('60', cidadeLimpa); // 60: Cidade
+            payload += formatField('62', formatField('05', txidLimpo)); // 62: TXID
+            payload += '6304'; // 63: CRC16
+
+            let crc = 0xFFFF;
+            for (let i = 0; i < payload.length; i++) {
+                crc ^= payload.charCodeAt(i) << 8;
+                for (let j = 0; j < 8; j++) {
+                    crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+                }
+            }
+            return payload + (crc & 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+        }
+
+        function renderPixQRCode(valor = 0) {
             const container = document.getElementById('pix-qrcode-container');
-            container.innerHTML = '';
+            container.innerHTML = ''; // Limpa completamente o QR Code anterior
+            
+            const payloadOficial = gerarPayloadPix(
+                weddingState.pixKey,
+                `${weddingState.bride} e ${weddingState.groom}`,
+                'Taua',
+                valor
+            );
+
             try {
                 new QRCode(container, {
-                    text: payloadText,
+                    text: payloadOficial,
                     width: 140,
                     height: 140,
                     colorDark: '#4E0B0E',
@@ -1165,6 +1215,36 @@
             } catch (err) {
                 container.innerHTML = `<div class="text-xs text-center text-floral-charcoal/60 p-2">QR Code Pix<br>${weddingState.pixKey}</div>`;
             }
+        }
+
+        function openPixModal(gift) {
+            activeGift = gift;
+            document.getElementById('modal-gift-title').textContent = gift.title;
+            document.getElementById('modal-gift-desc').textContent = gift.description;
+            document.getElementById('modal-pix-type').textContent = weddingState.pixType;
+            document.getElementById('modal-pix-key-input').value = weddingState.pixKey;
+            document.getElementById('copy-feedback').classList.add('hidden');
+            document.getElementById('copy-pix-label').textContent = 'Copiar';
+
+            const fixedBox = document.getElementById('modal-fixed-price-box');
+            const customBox = document.getElementById('modal-custom-price-box');
+
+            if (gift.price > 0) {
+                fixedBox.classList.remove('hidden');
+                customBox.classList.add('hidden');
+                fixedBox.textContent = formatCurrency(gift.price);
+                renderPixQRCode(gift.price);
+            } else {
+                fixedBox.classList.add('hidden');
+                customBox.classList.remove('hidden');
+                const customInput = document.getElementById('custom-pix-amount');
+                renderPixQRCode(customInput.value || 0);
+                customInput.oninput = () => renderPixQRCode(customInput.value || 0);
+            }
+
+            const modal = document.getElementById('pix-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         }
 
         function openPixModal(gift) {
