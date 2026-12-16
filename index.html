@@ -626,7 +626,7 @@
             <div class="space-y-1.5 mb-5">
                 <label class="block text-xs font-semibold uppercase tracking-wider text-floral-wine/80">Chave Pix (<span id="modal-pix-type">E-mail</span>)</label>
                 <div class="flex items-center gap-2">
-                    <input type="text" id="modal-pix-key-input" readonly value="noamielucas.casamento@pix.com.br" class="w-full px-3.5 py-2.5 rounded-xl bg-floral-cream border border-floral-amber/40 text-xs sm:text-sm font-mono text-floral-charcoal select-all focus:outline-none">
+                    <input type="text" id="modal-pix-key-input" readonly value="cicerotauacee2014@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-floral-cream border border-floral-amber/40 text-xs sm:text-sm font-mono text-floral-charcoal select-all focus:outline-none">
                     <button type="button" id="copy-pix-btn" class="px-4 py-2.5 rounded-xl bg-floral-olive text-white text-xs sm:text-sm font-medium hover:bg-floral-moss transition-all shrink-0 flex items-center gap-1.5 shadow-sm">
                         <i data-lucide="copy" class="w-4 h-4"></i>
                         <span id="copy-pix-label">Copiar</span>
@@ -765,16 +765,15 @@
     <!-- ==================== SCRIPT DA APLICAÇÃO ==================== -->
     <script>
         if (window.lucide && typeof lucide.createIcons === 'function') {
-        lucide.createIcons();
+            lucide.createIcons();
         }
-        
 
         // ==================== ESTADO INICIAL DO CASAMENTO (12.02.2027) ====================
         const weddingState = {
             bride: 'Noami',
             groom: 'Lucas',
             dateISO: '2027-02-12T16:30:00-03:00',
-            shortLocation: 'Jardim das Orquídeas, Fortaleza - CE',
+            shortLocation: 'Local a definir, Tauá - CE',
             venueName: 'Espaço Jardim das Orquídeas',
             fullAddress: 'Av. das Flores Nobres, 1450 — Jardim Botânico, Fortaleza - CE',
             pixType: 'E-mail',
@@ -1151,36 +1150,35 @@
         });
 
         // Gerador oficial de payload Pix (Padrão Banco Central / EMV BR Code)
-        function gerarPayloadPix(chave, nomeRecebedor, cidade, valor, txid = 'CASAMENTO') {
-            const formatField = (id, val) => {
-                const str = String(val);
-                return id + String(str.length).padStart(2, '0') + str;
-            };
-            const normalize = (str, max) => str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9 ]/g, '').toUpperCase().substring(0, max);
+        function gerarPayloadPix(chave, nomeRecebedor, cidade, valor) {
+            const f = (id, val) => id + String(val.length).padStart(2, '0') + val;
+            const limpar = (str, max) => str
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-zA-Z0-9 ]/g, '')
+                .toUpperCase()
+                .trim()
+                .substring(0, max);
 
-            const nomeLimpo = normalize(nomeRecebedor || 'NOAMI E LUCAS', 25);
-            const cidadeLimpa = normalize(cidade || 'TAUA', 15);
-            const txidLimpo = normalize(txid, 25) || '***';
-            const valorNumerico = parseFloat(String(valor).replace(',', '.'));
+            const nome = limpar(nomeRecebedor || 'NOAMI E LUCAS', 25);
+            const cid = limpar(cidade || 'TAUA', 15);
+            const valNum = Number(parseFloat(String(valor).replace(',', '.')));
 
-            const merchantAccount = formatField('00', 'br.gov.bcb.pix') + formatField('01', chave.trim());
-            
-            let payload = formatField('00', '01'); // 00: Payload Format Indicator
-            payload += formatField('01', valorNumerico > 0 ? '12' : '11'); // 01: Point of Initiation Method (12 = valor fixo/único, 11 = valor livre)
-            payload += formatField('26', merchantAccount); // 26: Merchant Account
-            payload += formatField('52', '0000'); // 52: MCC
-            payload += formatField('53', '986'); // 53: Moeda (BRL)
+            let payload = '';
+            payload += f('00', '01');
+            payload += f('26', f('00', 'br.gov.bcb.pix') + f('01', chave.trim()));
+            payload += f('52', '0000');
+            payload += f('53', '986');
 
-            // 54: Valor da transação (obrigatório vir antes do campo 58)
-            if (!isNaN(valorNumerico) && valorNumerico > 0) {
-                payload += formatField('54', valorNumerico.toFixed(2));
+            if (!isNaN(valNum) && valNum > 0) {
+                payload += f('54', valNum.toFixed(2));
             }
 
-            payload += formatField('58', 'BR'); // 58: País
-            payload += formatField('59', nomeLimpo); // 59: Nome
-            payload += formatField('60', cidadeLimpa); // 60: Cidade
-            payload += formatField('62', formatField('05', txidLimpo)); // 62: TXID
-            payload += '6304'; // 63: CRC16
+            payload += f('58', 'BR');
+            payload += f('59', nome);
+            payload += f('60', cid);
+            payload += f('62', f('05', '***'));
+            payload += '6304';
 
             let crc = 0xFFFF;
             for (let i = 0; i < payload.length; i++) {
@@ -1233,42 +1231,14 @@
                 fixedBox.classList.remove('hidden');
                 customBox.classList.add('hidden');
                 fixedBox.textContent = formatCurrency(gift.price);
-                renderPixQRCode(gift.price);
+                renderPixQRCode(Number(gift.price));
             } else {
                 fixedBox.classList.add('hidden');
                 customBox.classList.remove('hidden');
                 const customInput = document.getElementById('custom-pix-amount');
-                renderPixQRCode(customInput.value || 0);
-                customInput.oninput = () => renderPixQRCode(customInput.value || 0);
+                renderPixQRCode(Number(customInput.value) || 0);
+                customInput.oninput = () => renderPixQRCode(Number(customInput.value) || 0);
             }
-
-            const modal = document.getElementById('pix-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function openPixModal(gift) {
-            activeGift = gift;
-            document.getElementById('modal-gift-title').textContent = gift.title;
-            document.getElementById('modal-gift-desc').textContent = gift.description;
-            document.getElementById('modal-pix-type').textContent = weddingState.pixType;
-            document.getElementById('modal-pix-key-input').value = weddingState.pixKey;
-            document.getElementById('copy-feedback').classList.add('hidden');
-            document.getElementById('copy-pix-label').textContent = 'Copiar';
-
-            const fixedBox = document.getElementById('modal-fixed-price-box');
-            const customBox = document.getElementById('modal-custom-price-box');
-
-            if (gift.price > 0) {
-                fixedBox.classList.remove('hidden');
-                customBox.classList.add('hidden');
-                fixedBox.textContent = formatCurrency(gift.price);
-            } else {
-                fixedBox.classList.add('hidden');
-                customBox.classList.remove('hidden');
-            }
-
-            renderPixQRCode(`PIX:${weddingState.pixKey}|PRESENTE:${gift.title}`);
 
             const modal = document.getElementById('pix-modal');
             modal.classList.remove('hidden');
