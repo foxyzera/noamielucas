@@ -76,23 +76,6 @@
             border: 1px solid rgba(242, 159, 40, 0.35);
         }
 
-        .timeline-line::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 50%;
-            width: 2px;
-            background: linear-gradient(to bottom, transparent, #C40D5E, #F37216, #F29F28, #5C6B2C, transparent);
-            transform: translateX(-50%);
-        }
-
-        @media (max-width: 768px) {
-            .timeline-line::before {
-                left: 20px;
-            }
-        }
-
         /* Animações suaves */
         @keyframes floatSlow {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
@@ -131,7 +114,6 @@
 
                 <!-- Links Desktop -->
                 <div class="hidden md:flex items-center space-x-7 text-sm font-medium text-floral-charcoal/85">
-                    <a href="#historia" class="hover:text-floral-magenta transition-colors">Nossa História</a>
                     <a href="#galeria" class="hover:text-floral-magenta transition-colors">Galeria</a>
                     <a href="#evento" class="hover:text-floral-magenta transition-colors">O Evento</a>
                     <a href="#presentes" class="hover:text-floral-magenta transition-colors">Lista de Presentes</a>
@@ -150,7 +132,6 @@
 
         <!-- Menu Mobile Dropdown -->
         <div id="mobile-menu" class="hidden md:hidden bg-[#FAF6F0]/98 backdrop-blur-lg border-b border-floral-amber/30 px-4 pt-2 pb-6 space-y-2 shadow-xl">
-            <a href="#historia" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-floral-charcoal hover:bg-floral-ivory hover:text-floral-magenta">Nossa História</a>
             <a href="#galeria" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-floral-charcoal hover:bg-floral-ivory hover:text-floral-magenta">Galeria de Fotos</a>
             <a href="#evento" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-floral-charcoal hover:bg-floral-ivory hover:text-floral-magenta">Detalhes do Evento</a>
             <a href="#presentes" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-floral-charcoal hover:bg-floral-ivory hover:text-floral-magenta">Lista de Presentes (Pix)</a>
@@ -163,61 +144,46 @@
         </div>
     </nav>
 
-    <!-- ==================== 1. HERO SECTION COM LOGO OFICIAL ==================== -->
-    <header id="inicio" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 sm:px-6 overflow-hidden bg-floral-cream">
-        <!-- Acentos Florais Sutis nas Bordas -->
-        <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-floral-magenta/10 blur-3xl pointer-events-none"></div>
-        <div class="absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-floral-orange/10 blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 left-1/4 w-72 h-72 rounded-full bg-floral-amber/15 blur-3xl pointer-events-none"></div>
+    <!-- ==================== 1. HERO SECTION COM LOGO EM PROPORÇÃO ORIGINAL ==================== -->
+    <header id="inicio" class="relative min-h-screen w-full flex flex-col items-center justify-end pt-20 pb-12 px-4 sm:px-6 overflow-hidden bg-[#FAF8F3]">
+        
+        <!-- LOGO SEM ACHATAMENTO (PROPORÇÃO ORIGINAL PRESERVADA) -->
+        <img
+            id="hero-official-logo"
+            src="logo.jpg"
+            alt="Monograma Oficial Noami & Lucas - 12.02.2027"
+            class="absolute inset-0 w-full h-full object-contain object-top sm:object-center pointer-events-none select-none z-0"
+        >
 
-        <div class="relative z-10 max-w-4xl mx-auto text-center space-y-6 sm:space-y-8">
-            <!-- Faixa Superior -->
-            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 border border-floral-amber/45 text-floral-olive text-xs sm:text-sm font-semibold tracking-widest uppercase shadow-sm">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-floral-orange"></i>
-                <span>Celebração do Nosso Amor</span>
-                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-floral-magenta"></i>
-            </div>
+        <!-- Degradê suave apenas na parte inferior para leitura perfeita -->
+        <div class="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-[#FAF6F0] via-[#FAF6F0]/90 to-transparent pointer-events-none z-0"></div>
 
-            <!-- 2. LOGO / MONOGRAMA OFICIAL EM DESTAQUE PRINCIPAL -->
-            <div class="relative mx-auto max-w-[310px] sm:max-w-[390px] md:max-w-[430px] animate-float">
-                <div class="rounded-[2.25rem] p-2.5 sm:p-3 bg-[#FAF8F3] border-2 border-floral-amber/50 shadow-2xl shadow-floral-wine/10">
-                    <div class="rounded-[1.75rem] overflow-hidden bg-[#FAF8F3]">
-                        <img
-                            id="hero-official-logo"
-                            src="logo.jpg"
-                            alt="Monograma Oficial Noami & Lucas - 12.02.2027"
-                            onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'py-12 px-6 text-center\'><div class=\'font-serif text-5xl text-floral-olive tracking-widest\'>N | L</div><div class=\'font-serif text-3xl text-floral-olive mt-2\'>Noami &amp; Lucas</div><div class=\'text-sm text-floral-olive mt-1\'>12.02.2027</div></div>';"
-                            class="w-full h-auto object-contain mx-auto block"
-                        >
-                    </div>
-                </div>
-            </div>
+        <!-- Conteúdo Inferior (Versículo, Local, Contagem Regressiva e Botões) -->
+        <div class="relative z-10 max-w-4xl mx-auto w-full text-center space-y-5 mt-auto pt-[52vh] sm:pt-[56vh]">
+            
+            <!-- Título oculto para manter compatibilidade com o Painel dos Noivos -->
+            <h1 id="hero-couple-names" class="sr-only">Noami & Lucas</h1>
 
-            <!-- Título e Versículo -->
-            <div class="space-y-2 pt-1">
-                <h1 id="hero-couple-names" class="font-serif text-4xl sm:text-6xl font-semibold text-floral-wine tracking-tight leading-tight">
-                    Noami <span class="font-normal italic text-floral-magenta">&</span> Lucas
-                </h1>
-                <p class="font-serif italic text-lg sm:text-2xl text-floral-olive max-w-xl mx-auto">
-                    "Não me instes para que te deixe e me afaste de ti; porque, aonde quer que tu fores, irei eu e, onde quer que pousares à noite, ali pousarei eu; o teu povo é o meu povo, o teu Deus é o meu Deus."
-                </p>
-            </div>
+            <!-- Versículo Bíblico -->
+            <p class="font-serif italic text-base sm:text-xl text-floral-olive max-w-2xl mx-auto px-2 drop-shadow-sm">
+                "Não me instes para que te deixe e me afaste de ti; porque, aonde quer que tu fores, irei eu e, onde quer que pousares à noite, ali pousarei eu; o teu povo é o meu povo, o teu Deus é o meu Deus."
+            </p>
 
             <!-- Data Oficial 12.02.2027 e Local -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-sm sm:text-base font-medium text-floral-charcoal/85">
-                <div class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-floral-petal/40">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-5 text-sm sm:text-base font-medium text-floral-charcoal/90">
+                <div class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-floral-petal/40 shadow-sm">
                     <i data-lucide="calendar-heart" class="w-5 h-5 text-floral-magenta"></i>
                     <span id="hero-date-display" class="font-semibold text-floral-wine">12 de Fevereiro de 2027</span>
                 </div>
-                <div class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-floral-sage/40">
+                <div class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-floral-sage/40 shadow-sm">
                     <i data-lucide="map-pin" class="w-5 h-5 text-floral-olive"></i>
                     <span id="hero-location-display">Local a definir, Tauá - CE</span>
                 </div>
             </div>
 
             <!-- Contagem Regressiva em Tempo Real para 12/02/2027 -->
-            <div class="pt-1">
-                <p class="text-xs uppercase tracking-widest text-floral-plum font-semibold mb-3">Contagem Regressiva para 12.02.2027</p>
+            <div>
+                <p class="text-xs uppercase tracking-widest text-floral-plum font-bold mb-2.5">Contagem Regressiva para 12.02.2027</p>
                 <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto">
                     <div class="glass-card rounded-2xl p-3 sm:p-4 shadow-sm border-b-2 border-b-floral-magenta">
                         <span id="cd-days" class="block font-serif text-2xl sm:text-4xl font-bold text-floral-magenta">00</span>
@@ -239,7 +205,7 @@
             </div>
 
             <!-- Botões de Ação Rápida -->
-            <div class="pt-3 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5">
                 <a href="#rsvp" class="w-full sm:w-auto px-8 py-4 rounded-full bg-orchid-gradient text-white font-medium text-base shadow-lg shadow-floral-magenta/25 hover:opacity-95 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
                     <i data-lucide="check-circle-2" class="w-5 h-5"></i>
                     Confirmar Minha Presença
@@ -251,68 +217,6 @@
             </div>
         </div>
     </header>
-
-    <!-- ==================== 2. NOSSA HISTÓRIA ==================== -->
-    <section id="historia" class="py-20 sm:py-28 px-4 sm:px-6 bg-white relative border-t border-floral-amber/25">
-        <div class="max-w-5xl mx-auto">
-            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
-                <span class="text-xs font-semibold uppercase tracking-widest text-floral-orange">Como tudo começou</span>
-                <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-floral-wine">Nossa História de Amor</h2>
-                <div class="w-24 h-1 bg-sunset-shimmer mx-auto rounded-full"></div>
-                <p class="text-floral-charcoal/75 text-sm sm:text-base pt-2">
-                    Cada encontro, cada sorriso e cada sonho compartilhado nos trouxe até o dia 12 de Fevereiro de 2027, cercados de flores, alegria e pessoas amadas.
-                </p>
-            </div>
-
-            <!-- Linha do Tempo -->
-            <div class="relative timeline-line space-y-12">
-                <!-- Marco 1 -->
-                <div class="relative flex flex-col md:flex-row items-center justify-between">
-                    <div class="md:w-5/12 pl-12 md:pl-0 md:text-right md:pr-10 space-y-2">
-                        <span class="inline-block px-3.5 py-1 rounded-full bg-floral-magenta/10 text-floral-magenta text-xs font-semibold">Outubro de 2021</span>
-                        <h3 class="font-serif text-2xl font-semibold text-floral-wine">O Primeiro Olhar</h3>
-                        <p class="text-sm text-floral-charcoal/75 leading-relaxed">
-                            Em uma tarde vibrante de primavera, entre cafés e conversas que pareciam durar minutos, descobrimos afinidades que transformaram um simples encontro em destino.
-                        </p>
-                    </div>
-                    <div class="absolute left-2 md:left-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full bg-floral-cream border-2 border-floral-magenta flex items-center justify-center text-floral-magenta shadow-md z-10">
-                        <i data-lucide="coffee" class="w-4 h-4"></i>
-                    </div>
-                    <div class="hidden md:block md:w-5/12"></div>
-                </div>
-
-                <!-- Marco 2 -->
-                <div class="relative flex flex-col md:flex-row items-center justify-between">
-                    <div class="hidden md:block md:w-5/12"></div>
-                    <div class="absolute left-2 md:left-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full bg-floral-cream border-2 border-floral-orange flex items-center justify-center text-floral-orange shadow-md z-10">
-                        <i data-lucide="heart" class="w-4 h-4"></i>
-                    </div>
-                    <div class="md:w-5/12 pl-12 md:pl-10 space-y-2">
-                        <span class="inline-block px-3.5 py-1 rounded-full bg-floral-orange/15 text-floral-burnt text-xs font-semibold">Fevereiro de 2022</span>
-                        <h3 class="font-serif text-2xl font-semibold text-floral-wine">O Pedido de Namoro</h3>
-                        <p class="text-sm text-floral-charcoal/75 leading-relaxed">
-                            Sob as estrelas e com um buquê colorido de orquídeas e flores silvestres, oficializamos o início da nossa caminhada juntos, prometendo cumplicidade em todos os momentos.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Marco 3 -->
-                <div class="relative flex flex-col md:flex-row items-center justify-between">
-                    <div class="md:w-5/12 pl-12 md:pl-0 md:text-right md:pr-10 space-y-2">
-                        <span class="inline-block px-3.5 py-1 rounded-full bg-floral-olive/15 text-floral-olive text-xs font-semibold">Julho de 2025</span>
-                        <h3 class="font-serif text-2xl font-semibold text-floral-wine">Dissemos "Sim!"</h3>
-                        <p class="text-sm text-floral-charcoal/75 leading-relaxed">
-                            Durante uma viagem inesquecível, veio a pergunta mais esperada. Com lágrimas de alegria, marcamos a data dos nossos sonhos: 12 de Fevereiro de 2027.
-                        </p>
-                    </div>
-                    <div class="absolute left-2 md:left-1/2 md:-translate-x-1/2 w-10 h-10 rounded-full bg-floral-cream border-2 border-floral-olive flex items-center justify-center text-floral-olive shadow-md z-10">
-                        <i data-lucide="gem" class="w-4 h-4"></i>
-                    </div>
-                    <div class="hidden md:block md:w-5/12"></div>
-                </div>
-            </div>
-        </div>
-    </section>
 
     <!-- ==================== GALERIA DE FOTOS ==================== -->
     <section id="galeria" class="py-20 sm:py-24 px-4 sm:px-6 bg-floral-ivory/75 border-y border-floral-amber/25">
@@ -577,7 +481,6 @@
             <div class="w-20 h-px bg-white/15"></div>
             <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-white/75">
                 <a href="#inicio" class="hover:text-floral-gold transition-colors">Início</a>
-                <a href="#historia" class="hover:text-floral-gold transition-colors">História</a>
                 <a href="#presentes" class="hover:text-floral-gold transition-colors">Presentes</a>
                 <a href="#rsvp" class="hover:text-floral-gold transition-colors">RSVP</a>
                 <button id="open-admin-btn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-floral-gold transition-all">
@@ -1154,7 +1057,7 @@
             const f = (id, val) => id + String(val.length).padStart(2, '0') + val;
             const limpar = (str, max) => str
                 .normalize('NFD')
-                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[̀-ͯ]/g, '')
                 .replace(/[^a-zA-Z0-9 ]/g, '')
                 .toUpperCase()
                 .trim()
@@ -1192,7 +1095,7 @@
 
         function renderPixQRCode(valor = 0) {
             const container = document.getElementById('pix-qrcode-container');
-            container.innerHTML = ''; // Limpa completamente o QR Code anterior
+            container.innerHTML = '';
             
             const payloadOficial = gerarPayloadPix(
                 weddingState.pixKey,
