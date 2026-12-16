@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <!-- Ícones Lucide -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
     <!-- Biblioteca para gerar QR Code real do Pix -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
@@ -764,13 +764,16 @@
 
     <!-- ==================== SCRIPT DA APLICAÇÃO ==================== -->
     <script>
-        lucide.initIcons();
+        if (window.lucide && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+        }
+        
 
         // ==================== ESTADO INICIAL DO CASAMENTO (12.02.2027) ====================
         const weddingState = {
             bride: 'Noami',
             groom: 'Lucas',
-            dateISO: '2027-02-12T16:30',
+            dateISO: '2027-02-12T16:30:00-03:00',
             shortLocation: 'Jardim das Orquídeas, Fortaleza - CE',
             venueName: 'Espaço Jardim das Orquídeas',
             fullAddress: 'Av. das Flores Nobres, 1450 — Jardim Botânico, Fortaleza - CE',
@@ -1033,7 +1036,7 @@
                 card.addEventListener('click', () => openLightbox(item));
                 grid.appendChild(card);
             });
-            lucide.initIcons();
+            if (window.lucide) { lucide.createIcons(); }
         }
 
         document.getElementById('upload-gallery-photo').addEventListener('change', function(e) {
@@ -1131,7 +1134,7 @@
                 card.querySelector('.open-pix-btn').addEventListener('click', () => openPixModal(gift));
                 grid.appendChild(card);
             });
-            lucide.initIcons();
+            if (window.lucide) { lucide.createIcons(); }
         }
 
         document.querySelectorAll('.gift-filter-btn').forEach(btn => {
