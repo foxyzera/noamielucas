@@ -18,6 +18,8 @@
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
     <!-- Biblioteca para gerar QR Code real do Pix -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- Cliente Oficial Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <script>
         tailwind.config = {
@@ -62,7 +64,6 @@
     </script>
 
     <style>
-        /* Estilos personalizados complementares para estética refinada da paleta de orquídeas */
         body {
             background-color: #FAF6F0;
             color: #2A1D1F;
@@ -80,7 +81,6 @@
             border: 1px solid rgba(242, 159, 40, 0.35);
         }
 
-        /* Animações suaves */
         @keyframes floatSlow {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
             50% { transform: translateY(-6px) rotate(1deg); }
@@ -89,7 +89,6 @@
             animation: floatSlow 6s ease-in-out infinite;
         }
 
-        /* Esconder scrollbar mantendo funcionalidade */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -105,7 +104,7 @@
     <nav id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-[#FAF6F0]/90 backdrop-blur-md border-b border-floral-amber/30">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16 sm:h-20">
-                <!-- 1. LOGO OFICIAL NA BARRA DE NAVEGAÇÃO -->
+                <!-- LOGO OFICIAL NA BARRA DE NAVEGAÇÃO -->
                 <a href="#inicio" class="flex items-center gap-3 group">
                     <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 border-floral-amber/60 bg-[#FAF8F3] shadow-sm shrink-0">
                         <img src="logo.jpg" alt="Logo Noami & Lucas" onerror="this.style.display='none'" class="w-full h-full object-cover scale-150 group-hover:scale-165 transition-transform duration-300">
@@ -151,7 +150,6 @@
     <!-- ==================== 1. HERO SECTION COM LOGO EM PROPORÇÃO ORIGINAL ==================== -->
     <header id="inicio" class="relative min-h-screen w-full flex flex-col items-center justify-end pt-20 pb-12 px-4 sm:px-6 overflow-hidden bg-[#FAF8F3]">
         
-        <!-- LOGO SEM ACHATAMENTO (PROPORÇÃO ORIGINAL PRESERVADA) -->
         <img
             id="hero-official-logo"
             src="logo.jpg"
@@ -159,21 +157,16 @@
             class="absolute inset-0 w-full h-full object-contain object-top sm:object-center pointer-events-none select-none z-0"
         >
 
-        <!-- Degradê suave apenas na parte inferior para leitura perfeita -->
         <div class="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-[#FAF6F0] via-[#FAF6F0]/90 to-transparent pointer-events-none z-0"></div>
 
-        <!-- Conteúdo Inferior (Versículo, Local, Contagem Regressiva e Botões) -->
         <div class="relative z-10 max-w-4xl mx-auto w-full text-center space-y-5 mt-auto pt-[52vh] sm:pt-[56vh]">
             
-            <!-- Título oculto para manter compatibilidade com o Painel dos Noivos -->
             <h1 id="hero-couple-names" class="sr-only">Noami & Lucas</h1>
 
-            <!-- Versículo Bíblico -->
             <p class="font-serif italic text-base sm:text-xl text-floral-olive max-w-2xl mx-auto px-2 drop-shadow-sm">
                 "Não me instes para que te deixe e me afaste de ti; porque, aonde quer que tu fores, irei eu e, onde quer que pousares à noite, ali pousarei eu; o teu povo é o meu povo, o teu Deus é o meu Deus."
             </p>
 
-            <!-- Data Oficial 12.02.2027 e Local -->
             <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-5 text-sm sm:text-base font-medium text-floral-charcoal/90">
                 <div class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-floral-petal/40 shadow-sm">
                     <i data-lucide="calendar-heart" class="w-5 h-5 text-floral-magenta"></i>
@@ -185,7 +178,6 @@
                 </div>
             </div>
 
-            <!-- Contagem Regressiva em Tempo Real para 12/02/2027 -->
             <div>
                 <p class="text-xs uppercase tracking-widest text-floral-plum font-bold mb-2.5">Contagem Regressiva para 12.02.2027</p>
                 <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto">
@@ -208,7 +200,6 @@
                 </div>
             </div>
 
-            <!-- Botões de Ação Rápida -->
             <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5">
                 <a href="#rsvp" class="w-full sm:w-auto px-8 py-4 rounded-full bg-orchid-gradient text-white font-medium text-base shadow-lg shadow-floral-magenta/25 hover:opacity-95 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
                     <i data-lucide="check-circle-2" class="w-5 h-5"></i>
@@ -243,7 +234,6 @@
                 </div>
             </div>
 
-            <!-- Grid da Galeria -->
             <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </div>
     </section>
@@ -258,7 +248,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-                <!-- Card Cerimônia -->
                 <div class="rounded-3xl p-8 bg-floral-cream gold-border-subtle shadow-sm hover:shadow-md transition-all text-center space-y-4">
                     <div class="w-14 h-14 rounded-2xl bg-floral-magenta/10 text-floral-magenta flex items-center justify-center mx-auto">
                         <i data-lucide="church" class="w-7 h-7"></i>
@@ -272,7 +261,6 @@
                     </div>
                 </div>
 
-                <!-- Card Recepção -->
                 <div class="rounded-3xl p-8 bg-floral-cream gold-border-subtle shadow-sm hover:shadow-md transition-all text-center space-y-4">
                     <div class="w-14 h-14 rounded-2xl bg-floral-orange/15 text-floral-orange flex items-center justify-center mx-auto">
                         <i data-lucide="wine" class="w-7 h-7"></i>
@@ -286,7 +274,6 @@
                     </div>
                 </div>
 
-                <!-- Card Dress Code & Paleta dos Convidados -->
                 <div class="rounded-3xl p-8 bg-floral-cream gold-border-subtle shadow-sm hover:shadow-md transition-all text-center space-y-4">
                     <div class="w-14 h-14 rounded-2xl bg-floral-olive/15 text-floral-olive flex items-center justify-center mx-auto">
                         <i data-lucide="palette" class="w-7 h-7"></i>
@@ -307,7 +294,6 @@
                 </div>
             </div>
 
-            <!-- Barra de Localização & Mapa -->
             <div class="mt-10 rounded-3xl p-6 sm:p-8 bg-floral-gradient gold-border-subtle flex flex-col md:flex-row items-center justify-between gap-6">
                 <div class="flex items-start sm:items-center gap-4">
                     <div class="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-floral-magenta shrink-0 border border-floral-amber/30">
@@ -338,7 +324,6 @@
                 </p>
             </div>
 
-            <!-- Filtros de Categoria -->
             <div class="flex flex-wrap items-center justify-center gap-2 mb-10">
                 <button data-filter="todos" class="gift-filter-btn active px-5 py-2.5 rounded-full text-sm font-medium bg-floral-magenta text-white shadow-sm transition-all">Todos</button>
                 <button data-filter="lua-de-mel" class="gift-filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-white text-floral-charcoal border border-floral-amber/40 hover:bg-floral-ivory transition-all">Lua de Mel</button>
@@ -346,7 +331,6 @@
                 <button data-filter="divertidos" class="gift-filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-white text-floral-charcoal border border-floral-amber/40 hover:bg-floral-ivory transition-all">Cotas Divertidas</button>
             </div>
 
-            <!-- Grid de Presentes -->
             <div id="gifts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
         </div>
     </section>
@@ -363,7 +347,6 @@
                     </p>
                 </div>
 
-                <!-- Formulário RSVP -->
                 <form id="rsvp-form" class="space-y-5">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div>
@@ -412,13 +395,13 @@
                         <textarea id="rsvp-notes" rows="3" placeholder="Ex: Sem restrições. Mal podemos esperar por esse dia lindo!" class="w-full px-4 py-3 rounded-2xl bg-white border border-floral-amber/45 focus:outline-none focus:border-floral-magenta focus:ring-2 focus:ring-floral-magenta/15 text-sm transition-all"></textarea>
                     </div>
 
-                    <button type="submit" class="w-full py-4 rounded-full bg-orchid-gradient text-white font-medium text-base shadow-lg shadow-floral-magenta/20 hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                    <button type="submit" id="rsvp-submit-btn" class="w-full py-4 rounded-full bg-orchid-gradient text-white font-medium text-base shadow-lg shadow-floral-magenta/20 hover:opacity-95 transition-all flex items-center justify-center gap-2">
                         <i data-lucide="send" class="w-4 h-4"></i>
-                        Enviar Confirmação de Presença
+                        <span>Enviar Confirmação de Presença</span>
                     </button>
                 </form>
 
-                <!-- 3. COMPROVANTE PÓS-ENVIO COM A LOGO OFICIAL -->
+                <!-- COMPROVANTE PÓS-ENVIO -->
                 <div id="rsvp-receipt" class="hidden text-center space-y-5 py-6">
                     <div class="w-20 h-20 rounded-full overflow-hidden border-2 border-floral-amber mx-auto bg-[#FAF8F3] shadow-md">
                         <img src="logo.jpg" alt="Monograma N | L" onerror="this.style.display='none'" class="w-full h-full object-cover scale-150">
@@ -469,7 +452,7 @@
         </div>
     </section>
 
-    <!-- ==================== 4. RODAPÉ COM LOGO OFICIAL ==================== -->
+    <!-- ==================== RODAPÉ ==================== -->
     <footer class="bg-floral-wine text-white/85 py-14 px-4 sm:px-6 border-t-4 border-floral-amber">
         <div class="max-w-5xl mx-auto flex flex-col items-center text-center space-y-5">
             <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-floral-gold bg-[#FAF8F3] shadow-lg">
@@ -548,7 +531,7 @@
                 <p class="text-xs font-semibold text-floral-wine">Deixe seu nome e um recado para os noivos:</p>
                 <input type="text" id="gift-sender-name" required placeholder="Seu nome (Ex: Tia Helena)" class="w-full px-3.5 py-2.5 rounded-xl bg-floral-cream border border-floral-amber/40 text-sm focus:outline-none focus:border-floral-magenta">
                 <textarea id="gift-sender-message" required rows="2" placeholder="Escreva uma mensagem carinhosa..." class="w-full px-3.5 py-2 rounded-xl bg-floral-cream border border-floral-amber/40 text-sm focus:outline-none focus:border-floral-magenta"></textarea>
-                <button type="submit" class="w-full py-3 rounded-full bg-orchid-gradient text-white text-sm font-medium hover:opacity-95 transition-all shadow-md">
+                <button type="submit" id="gift-submit-btn" class="w-full py-3 rounded-full bg-orchid-gradient text-white text-sm font-medium hover:opacity-95 transition-all shadow-md">
                     Confirmar Presente & Publicar Recado
                 </button>
             </form>
@@ -566,6 +549,36 @@
         </div>
     </div>
 
+    <!-- ==================== MODAL LOGIN SEGURO (SUPABASE AUTH) ==================== -->
+    <div id="admin-password-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-8 relative shadow-2xl border border-floral-amber/40">
+            <button id="close-password-modal" aria-label="Fechar" class="absolute top-4 right-4 p-2 rounded-full text-floral-charcoal/60 hover:bg-floral-ivory">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="text-center space-y-2 mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-floral-magenta/10 text-floral-magenta flex items-center justify-center mx-auto">
+                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-semibold text-floral-wine">Acesso dos Noivos</h3>
+                <p class="text-xs text-floral-charcoal/65">Entre com seu e-mail e senha cadastrados no Supabase.</p>
+            </div>
+            <form id="admin-password-form" class="space-y-3.5">
+                <div>
+                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-floral-wine/80 mb-1">E-mail</label>
+                    <input type="email" id="admin-email-input" required placeholder="seuemail@exemplo.com" class="w-full px-4 py-3 rounded-xl border border-floral-amber/45 text-sm focus:outline-none focus:border-floral-magenta">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-floral-wine/80 mb-1">Senha</label>
+                    <input type="password" id="admin-password-input" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-floral-amber/45 text-sm focus:outline-none focus:border-floral-magenta">
+                    <p id="admin-password-error" class="hidden text-xs text-floral-terracotta text-center mt-1.5 font-medium">E-mail ou senha inválidos.</p>
+                </div>
+                <button type="submit" id="admin-login-btn" class="w-full py-3 rounded-full bg-orchid-gradient text-white text-sm font-medium hover:opacity-95 transition-all shadow-md">
+                    Entrar com Segurança
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- ==================== MODAL MODO NOIVOS / PERSONALIZAR ==================== -->
     <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
         <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 relative shadow-2xl border border-floral-amber/40 max-h-[90vh] overflow-y-auto">
@@ -576,12 +589,17 @@
                     </div>
                     <div>
                         <h3 class="font-serif text-2xl font-semibold text-floral-wine">Painel dos Noivos</h3>
-                        <p class="text-xs text-floral-charcoal/65">Personalize as informações do site e acompanhe os convidados</p>
+                        <p class="text-xs text-floral-charcoal/65">Sincronizado em tempo real com o Supabase</p>
                     </div>
                 </div>
-                <button id="close-admin-modal" class="p-2 rounded-full text-floral-charcoal/60 hover:bg-floral-ivory">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="admin-logout-btn" class="px-3 py-1.5 rounded-full text-xs font-medium bg-floral-terracotta/10 text-floral-terracotta hover:bg-floral-terracotta hover:text-white transition-colors">
+                        Sair
+                    </button>
+                    <button id="close-admin-modal" class="p-2 rounded-full text-floral-charcoal/60 hover:bg-floral-ivory">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
             </div>
 
             <div class="flex gap-2 mb-6">
@@ -638,8 +656,8 @@
                 </div>
 
                 <div class="pt-3 flex justify-end gap-3">
-                    <button type="submit" class="px-6 py-3 rounded-full bg-floral-olive text-white text-sm font-medium hover:bg-floral-moss transition-all shadow-sm">
-                        Salvar Alterações
+                    <button type="submit" id="admin-save-btn" class="px-6 py-3 rounded-full bg-floral-olive text-white text-sm font-medium hover:bg-floral-moss transition-all shadow-sm">
+                        Salvar no Banco de Dados
                     </button>
                 </div>
             </form>
@@ -669,11 +687,16 @@
         </div>
     </div>
 
-    <!-- ==================== SCRIPT DA APLICAÇÃO ==================== -->
+    <!-- ==================== SCRIPT DA APLICAÇÃO INTEGRADO AO SUPABASE ==================== -->
     <script>
         if (window.lucide && typeof lucide.createIcons === 'function') {
             lucide.createIcons();
         }
+
+        // ==================== CONEXÃO SUPABASE ====================
+        const SUPABASE_URL = 'https://osbsbeppwpkdspczkuqf.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_bM2OCboOXejsnCy67hKzhA_BWxcqqng';
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         // ==================== ESTADO INICIAL DO CASAMENTO (12.02.2027) ====================
         const weddingState = {
@@ -797,42 +820,8 @@
                     motif: 'toast'
                 }
             ],
-            rsvps: [
-                {
-                    name: 'Beatriz & Carlos Mendes',
-                    phone: '(85) 99812-3456',
-                    attending: 'Sim',
-                    guests: 2,
-                    notes: 'Estaremos lá no dia 12.02.2027 na primeira fila! Felicidades mil!'
-                },
-                {
-                    name: 'Dona Helena Costa',
-                    phone: '(85) 98765-4321',
-                    attending: 'Sim',
-                    guests: 3,
-                    notes: 'Que Deus abençoe grandemente essa união.'
-                }
-            ],
-            messages: [
-                {
-                    author: 'Tia Clara & Família',
-                    tag: 'Presente: Jantar Romântico',
-                    text: 'Ver o amor de vocês florescer é uma alegria imensa. Que o lar de vocês seja sempre colorido de paz, respeito e cumplicidade!',
-                    date: 'Hoje'
-                },
-                {
-                    author: 'Rafael & Juliana',
-                    tag: 'Presença Confirmada',
-                    text: 'Contando os dias para 12 de Fevereiro de 2027! Preparem a pista de dança!',
-                    date: 'Ontem'
-                },
-                {
-                    author: 'Madrinha Camila',
-                    tag: 'Presente: Cota Lua de Mel',
-                    text: 'Noami e Lucas, vocês foram feitos um para o outro. Aproveitem cada segundo dessa jornada linda!',
-                    date: 'Há 2 dias'
-                }
-            ]
+            rsvps: [],
+            messages: []
         };
 
         // ==================== UTILITÁRIOS DE UI ====================
@@ -855,6 +844,70 @@
             return d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
         }
 
+        function formatRelativeDate(isoString) {
+            if (!isoString) return 'Recente';
+            const d = new Date(isoString);
+            if (isNaN(d.getTime())) return 'Recente';
+            return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        }
+
+        // ==================== CARREGAR DADOS DO SUPABASE ====================
+        async function loadFromSupabase() {
+            try {
+                // 1. Carregar Configurações
+                const { data: settingsData, error: settingsErr } = await supabaseClient
+                    .from('wedding_settings')
+                    .select('*')
+                    .eq('id', 1)
+                    .single();
+
+                if (settingsData && !settingsErr) {
+                    weddingState.bride = settingsData.bride || weddingState.bride;
+                    weddingState.groom = settingsData.groom || weddingState.groom;
+                    weddingState.dateISO = settingsData.date_iso || weddingState.dateISO;
+                    weddingState.shortLocation = settingsData.short_location || weddingState.shortLocation;
+                    weddingState.venueName = settingsData.venue_name || weddingState.venueName;
+                    weddingState.fullAddress = settingsData.full_address || weddingState.fullAddress;
+                    weddingState.pixType = settingsData.pix_type || weddingState.pixType;
+                    weddingState.pixKey = settingsData.pix_key || weddingState.pixKey;
+                    syncWeddingUI();
+                    updateCountdown();
+                }
+
+                // 2. Carregar Recados
+                const { data: messagesData, error: msgErr } = await supabaseClient
+                    .from('messages')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                if (messagesData && !msgErr) {
+                    weddingState.messages = messagesData.map(m => ({
+                        author: m.author,
+                        tag: m.tag,
+                        text: m.text,
+                        date: formatRelativeDate(m.created_at)
+                    }));
+                    renderMessages();
+                }
+
+                // 3. Carregar Lista de Presença (RSVPs) apenas se os noivos estiverem autenticados
+                const { data: { session } } = await supabaseClient.auth.getSession();
+                if (session) {
+                    const { data: rsvpsData, error: rsvpErr } = await supabaseClient
+                        .from('rsvps')
+                        .select('*')
+                        .order('created_at', { ascending: false });
+
+                    if (rsvpsData && !rsvpErr) {
+                        weddingState.rsvps = rsvpsData;
+                        updateAdminRSVPList();
+                    }
+                }
+            } catch (err) {
+                console.warn('Erro ao sincronizar com Supabase (verifique se as tabelas SQL já foram criadas):', err);
+            }
+        }
+
         // ==================== ATUALIZAR INTERFACE COM ESTADO ====================
         function syncWeddingUI() {
             const coupleText = `${weddingState.bride} & ${weddingState.groom}`;
@@ -865,6 +918,7 @@
             document.getElementById('footer-names').textContent = coupleText;
             document.getElementById('hero-date-display').textContent = formatDatePTBR(weddingState.dateISO);
             document.getElementById('hero-location-display').textContent = weddingState.shortLocation;
+            document.getElementById('event-venue-name').textContent = weddingState.venueName;
             document.getElementById('event-venue-address').textContent = weddingState.fullAddress;
             document.getElementById('event-map-link').href = `https://maps.google.com/?q=${encodeURIComponent(weddingState.fullAddress)}`;
         }
@@ -956,7 +1010,7 @@
                     imageUrl: event.target.result
                 });
                 renderGallery();
-                showToast('Foto adicionada à galeria com sucesso!');
+                showToast('Foto adicionada à galeria!');
             };
             reader.readAsDataURL(file);
         });
@@ -1172,27 +1226,42 @@
             }
         });
 
-        document.getElementById('gift-message-form').addEventListener('submit', (e) => {
+        // ==================== SALVAR RECADO DE PRESENTE NO SUPABASE ====================
+        document.getElementById('gift-message-form').addEventListener('submit', async (e) => {
             e.preventDefault();
+            const btn = document.getElementById('gift-submit-btn');
             const sender = document.getElementById('gift-sender-name').value.trim();
             const msg = document.getElementById('gift-sender-message').value.trim();
             if (!sender || !msg) return;
 
-            weddingState.messages.unshift({
-                author: sender,
-                tag: `Presente: ${activeGift ? activeGift.title : 'Mimo aos Noivos'}`,
-                text: msg,
-                date: 'Agora mesmo'
-            });
+            btn.disabled = true;
+            btn.textContent = 'Publicando...';
 
-            renderMessages();
-            e.target.reset();
-            document.getElementById('pix-modal').classList.add('hidden');
-            document.getElementById('pix-modal').classList.remove('flex');
-            showToast('Muito obrigado pelo presente e pelo carinho!');
+            const tag = `Presente: ${activeGift ? activeGift.title : 'Mimo aos Noivos'}`;
+
+            try {
+                const { error } = await supabaseClient
+                    .from('messages')
+                    .insert([{ author: sender, tag, text: msg }]);
+
+                if (error) throw error;
+
+                await loadFromSupabase();
+                e.target.reset();
+                document.getElementById('pix-modal').classList.add('hidden');
+                document.getElementById('pix-modal').classList.remove('flex');
+                showToast('Muito obrigado pelo presente e pelo recado publicado!');
+            } catch (err) {
+                console.error('Erro detalhado Supabase Mensagem:', err);
+                const motivo = err && (err.message || err.details) ? (err.message || err.details) : 'Verifique o SQL no Supabase';
+                showToast('Erro no Supabase: ' + motivo);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Confirmar Presente & Publicar Recado';
+            }
         });
 
-        // ==================== CONFIRMAÇÃO DE PRESENÇA (RSVP) ====================
+        // ==================== CONFIRMAÇÃO DE PRESENÇA (RSVP) NO SUPABASE ====================
         const attendingRadios = document.querySelectorAll('input[name="rsvp-attending"]');
         attendingRadios.forEach(radio => {
             radio.addEventListener('change', (e) => {
@@ -1205,39 +1274,57 @@
             });
         });
 
-        document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+        document.getElementById('rsvp-form').addEventListener('submit', async (e) => {
             e.preventDefault();
+            const submitBtn = document.getElementById('rsvp-submit-btn');
             const name = document.getElementById('rsvp-name').value.trim();
             const phone = document.getElementById('rsvp-phone').value.trim();
             const attending = document.querySelector('input[name="rsvp-attending"]:checked').value;
             const guests = attending === 'Sim' ? Number(document.getElementById('rsvp-guests').value) : 0;
             const notes = document.getElementById('rsvp-notes').value.trim();
 
-            weddingState.rsvps.unshift({ name, phone, attending, guests, notes });
+            submitBtn.disabled = true;
+            submitBtn.querySelector('span').textContent = 'Salvando confirmação...';
 
-            if (notes) {
-                weddingState.messages.unshift({
-                    author: name,
-                    tag: attending === 'Sim' ? 'Presença Confirmada' : 'Mensagem aos Noivos',
-                    text: notes,
-                    date: 'Agora mesmo'
-                });
-                renderMessages();
+            try {
+                // 1. Inserir na tabela rsvps
+                const { error: rsvpError } = await supabaseClient
+                    .from('rsvps')
+                    .insert([{ name, phone, attending, guests, notes }]);
+
+                if (rsvpError) throw rsvpError;
+
+                // 2. Se houver mensagem, publicar também no mural de recados
+                if (notes) {
+                    const tag = attending === 'Sim' ? 'Presença Confirmada' : 'Mensagem aos Noivos';
+                    const { error: msgError } = await supabaseClient
+                        .from('messages')
+                        .insert([{ author: name, tag, text: notes }]);
+                    if (msgError) console.warn('Aviso ao publicar no mural:', msgError);
+                }
+
+                await loadFromSupabase();
+
+                document.getElementById('rsvp-form').classList.add('hidden');
+                const receipt = document.getElementById('rsvp-receipt');
+                receipt.classList.remove('hidden');
+
+                document.getElementById('receipt-name').textContent = name;
+                document.getElementById('receipt-status').textContent = attending === 'Sim' ? 'Confirmado com Alegria!' : 'Não poderá comparecer';
+                document.getElementById('receipt-guests').textContent = attending === 'Sim' ? `${guests} pessoa(s)` : '—';
+                document.getElementById('receipt-subtitle').textContent = attending === 'Sim'
+                    ? 'Seu lugar está reservado em nossa celebração. Nos vemos no altar!'
+                    : 'Sentiremos sua falta, mas agradecemos imensamente pelo carinho!';
+
+                showToast('Confirmação salva no banco de dados!');
+            } catch (err) {
+                console.error('Erro detalhado Supabase RSVP:', err);
+                const motivo = err && (err.message || err.details || err.hint) ? (err.message || err.details) : 'Verifique se o SQL foi rodado no Supabase';
+                showToast('Erro no Supabase: ' + motivo);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.querySelector('span').textContent = 'Enviar Confirmação de Presença';
             }
-
-            document.getElementById('rsvp-form').classList.add('hidden');
-            const receipt = document.getElementById('rsvp-receipt');
-            receipt.classList.remove('hidden');
-
-            document.getElementById('receipt-name').textContent = name;
-            document.getElementById('receipt-status').textContent = attending === 'Sim' ? 'Confirmado com Alegria!' : 'Não poderá comparecer';
-            document.getElementById('receipt-guests').textContent = attending === 'Sim' ? `${guests} pessoa(s)` : '—';
-            document.getElementById('receipt-subtitle').textContent = attending === 'Sim'
-                ? 'Seu lugar está reservado em nossa celebração. Nos vemos no altar!'
-                : 'Sentiremos sua falta, mas agradecemos imensamente pelo carinho!';
-
-            updateAdminRSVPList();
-            showToast('Confirmação de presença enviada!');
         });
 
         document.getElementById('rsvp-new-btn').addEventListener('click', () => {
@@ -1251,6 +1338,11 @@
         function renderMessages() {
             const wall = document.getElementById('messages-wall');
             wall.innerHTML = '';
+
+            if (weddingState.messages.length === 0) {
+                wall.innerHTML = `<p class="col-span-full text-center text-sm text-floral-charcoal/60">Nenhum recado publicado ainda. Seja o primeiro a deixar uma mensagem carinhosa!</p>`;
+                return;
+            }
 
             weddingState.messages.forEach(item => {
                 const card = document.createElement('div');
@@ -1278,14 +1370,14 @@
             });
         }
 
-        // ==================== MODO NOIVOS / PERSONALIZAR ====================
+        // ==================== MODO NOIVOS / PERSONALIZAR NO SUPABASE ====================
         function updateAdminRSVPList() {
             const list = document.getElementById('admin-rsvp-list');
             list.innerHTML = '';
 
             let confirmedPeople = 0;
             weddingState.rsvps.forEach(r => {
-                if (r.attending === 'Sim') confirmedPeople += r.guests;
+                if (r.attending === 'Sim') confirmedPeople += Number(r.guests || 0);
 
                 const row = document.createElement('div');
                 row.className = 'p-3.5 rounded-2xl bg-white border border-floral-gold/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs';
@@ -1306,10 +1398,11 @@
             document.getElementById('stat-total-responses').textContent = `${weddingState.rsvps.length} respostas`;
         }
 
-        document.getElementById('open-admin-btn').addEventListener('click', () => {
+        async function openAdminPanel() {
+            await loadFromSupabase();
             document.getElementById('cfg-bride').value = weddingState.bride;
             document.getElementById('cfg-groom').value = weddingState.groom;
-            document.getElementById('cfg-date').value = weddingState.dateISO;
+            document.getElementById('cfg-date').value = weddingState.dateISO.slice(0, 16);
             document.getElementById('cfg-short-location').value = weddingState.shortLocation;
             document.getElementById('cfg-pix-type').value = weddingState.pixType;
             document.getElementById('cfg-pix-key').value = weddingState.pixKey;
@@ -1319,6 +1412,65 @@
             const modal = document.getElementById('admin-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+        }
+
+        document.getElementById('open-admin-btn').addEventListener('click', async () => {
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            if (session) {
+                await openAdminPanel();
+                return;
+            }
+            document.getElementById('admin-password-input').value = '';
+            document.getElementById('admin-password-error').classList.add('hidden');
+            const pwdModal = document.getElementById('admin-password-modal');
+            pwdModal.classList.remove('hidden');
+            pwdModal.classList.add('flex');
+            setTimeout(() => document.getElementById('admin-email-input').focus(), 100);
+        });
+
+        document.getElementById('close-password-modal').addEventListener('click', () => {
+            const pwdModal = document.getElementById('admin-password-modal');
+            pwdModal.classList.add('hidden');
+            pwdModal.classList.remove('flex');
+        });
+
+        document.getElementById('admin-password-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const loginBtn = document.getElementById('admin-login-btn');
+            const errorEl = document.getElementById('admin-password-error');
+            const email = document.getElementById('admin-email-input').value.trim();
+            const password = document.getElementById('admin-password-input').value;
+
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Verificando...';
+            errorEl.classList.add('hidden');
+
+            try {
+                const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+                if (error) throw error;
+
+                const pwdModal = document.getElementById('admin-password-modal');
+                pwdModal.classList.add('hidden');
+                pwdModal.classList.remove('flex');
+                await openAdminPanel();
+                showToast('Bem-vindos ao Painel dos Noivos!');
+            } catch (err) {
+                errorEl.textContent = 'E-mail ou senha incorretos.';
+                errorEl.classList.remove('hidden');
+                document.getElementById('admin-password-input').select();
+            } finally {
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'Entrar com Segurança';
+            }
+        });
+
+        document.getElementById('admin-logout-btn').addEventListener('click', async () => {
+            await supabaseClient.auth.signOut();
+            weddingState.rsvps = [];
+            const modal = document.getElementById('admin-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            showToast('Sessão encerrada com segurança.');
         });
 
         document.getElementById('close-admin-modal').addEventListener('click', () => {
@@ -1347,24 +1499,61 @@
             });
         });
 
-        document.getElementById('admin-settings-form').addEventListener('submit', (e) => {
+        document.getElementById('admin-settings-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            weddingState.bride = document.getElementById('cfg-bride').value.trim() || 'Noami';
-            weddingState.groom = document.getElementById('cfg-groom').value.trim() || 'Lucas';
-            weddingState.dateISO = document.getElementById('cfg-date').value || weddingState.dateISO;
-            weddingState.shortLocation = document.getElementById('cfg-short-location').value.trim();
-            weddingState.pixType = document.getElementById('cfg-pix-type').value;
-            weddingState.pixKey = document.getElementById('cfg-pix-key').value.trim();
-            weddingState.fullAddress = document.getElementById('cfg-full-address').value.trim();
+            const saveBtn = document.getElementById('admin-save-btn');
+            saveBtn.disabled = true;
+            saveBtn.textContent = 'Salvando...';
 
-            syncWeddingUI();
-            updateCountdown();
-            renderGallery();
+            const bride = document.getElementById('cfg-bride').value.trim() || 'Noami';
+            const groom = document.getElementById('cfg-groom').value.trim() || 'Lucas';
+            const rawDate = document.getElementById('cfg-date').value;
+            const dateISO = rawDate ? `${rawDate}:00-03:00` : weddingState.dateISO;
+            const shortLocation = document.getElementById('cfg-short-location').value.trim();
+            const pixType = document.getElementById('cfg-pix-type').value;
+            const pixKey = document.getElementById('cfg-pix-key').value.trim();
+            const fullAddress = document.getElementById('cfg-full-address').value.trim();
 
-            const modal = document.getElementById('admin-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            showToast('Configurações do casamento atualizadas!');
+            try {
+                const { error } = await supabaseClient
+                    .from('wedding_settings')
+                    .update({
+                        bride,
+                        groom,
+                        date_iso: dateISO,
+                        short_location: shortLocation,
+                        pix_type: pixType,
+                        pix_key: pixKey,
+                        full_address: fullAddress,
+                        updated_at: new Date().toISOString()
+                    })
+                    .eq('id', 1);
+
+                if (error) throw error;
+
+                weddingState.bride = bride;
+                weddingState.groom = groom;
+                weddingState.dateISO = dateISO;
+                weddingState.shortLocation = shortLocation;
+                weddingState.pixType = pixType;
+                weddingState.pixKey = pixKey;
+                weddingState.fullAddress = fullAddress;
+
+                syncWeddingUI();
+                updateCountdown();
+                renderGallery();
+
+                const modal = document.getElementById('admin-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                showToast('Configurações salvas no Supabase com sucesso!');
+            } catch (err) {
+                console.error(err);
+                showToast('Erro ao salvar configurações no Supabase.');
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.textContent = 'Salvar no Banco de Dados';
+            }
         });
 
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -1376,7 +1565,7 @@
             link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
         });
 
-        ['pix-modal', 'lightbox-modal', 'admin-modal'].forEach(id => {
+        ['pix-modal', 'lightbox-modal', 'admin-modal', 'admin-password-modal'].forEach(id => {
             const el = document.getElementById(id);
             el.addEventListener('click', (e) => {
                 if (e.target === el) {
@@ -1386,12 +1575,13 @@
             });
         });
 
-        window.addEventListener('DOMContentLoaded', () => {
+        window.addEventListener('DOMContentLoaded', async () => {
             syncWeddingUI();
             updateCountdown();
             renderGallery();
             renderGifts();
             renderMessages();
+            await loadFromSupabase();
         });
     </script>
 </body>
