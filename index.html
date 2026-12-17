@@ -213,28 +213,47 @@
         </div>
     </header>
 
-    <!-- ==================== GALERIA DE FOTOS ==================== -->
+    <!-- ==================== GALERIA DE FOTOS (ÁLBUNS DO CASAMENTO) ==================== -->
     <section id="galeria" class="py-20 sm:py-24 px-4 sm:px-6 bg-floral-ivory/75 border-y border-floral-amber/25">
         <div class="max-w-6xl mx-auto">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <!-- Cabeçalho Principal dos Álbuns -->
+            <div id="albums-header" class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
                 <div class="space-y-2">
                     <span class="text-xs font-semibold uppercase tracking-widest text-floral-magenta">Memórias Eternizadas</span>
-                    <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-floral-wine">Nossa Galeria</h2>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-floral-wine">Nossos Álbuns</h2>
                     <p class="text-sm sm:text-base text-floral-charcoal/75 max-w-xl">
-                        Clique em qualquer foto para ampliar ou adicione novas recordações especiais diretamente no nosso álbum.
+                        Escolha um dos álbuns abaixo para ver as fotos ou adicionar novas recordações de cada momento especial.
                     </p>
-                </div>
-
-                <div>
-                    <label id="upload-gallery-label" for="upload-gallery-photo" class="cursor-pointer inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white border border-floral-amber/50 text-sm font-semibold text-floral-wine hover:bg-floral-magenta hover:text-white transition-all shadow-sm">
-                        <i data-lucide="camera" class="w-4 h-4"></i>
-                        <span id="upload-gallery-text">Adicionar Foto ao Álbum</span>
-                    </label>
-                    <input type="file" id="upload-gallery-photo" accept="image/*" class="hidden">
                 </div>
             </div>
 
+            <!-- Grid dos 6 Cards Coloridos (Álbuns Clicáveis) -->
             <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+            <!-- Visualização Interna do Álbum Aberto (Oculta inicialmente) -->
+            <div id="album-detail-view" class="hidden space-y-8">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-floral-amber/30">
+                    <div class="space-y-2">
+                        <button type="button" id="back-to-albums-btn" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-floral-magenta hover:text-floral-wine transition-colors">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                            Voltar para todos os álbuns
+                        </button>
+                        <h3 id="active-album-title" class="font-serif text-3xl sm:text-4xl font-semibold text-floral-wine">Álbum</h3>
+                        <p id="active-album-subtitle" class="text-xs sm:text-sm text-floral-charcoal/70">Fotos registradas neste momento especial</p>
+                    </div>
+
+                    <div>
+                        <label id="upload-gallery-label" for="upload-gallery-photo" class="cursor-pointer inline-flex items-center gap-2 px-5 py-3 rounded-full bg-orchid-gradient text-white text-sm font-semibold hover:opacity-95 transition-all shadow-md">
+                            <i data-lucide="camera" class="w-4 h-4"></i>
+                            <span id="upload-gallery-text">Adicionar Foto neste Álbum</span>
+                        </label>
+                        <input type="file" id="upload-gallery-photo" accept="image/*" class="hidden">
+                    </div>
+                </div>
+
+                <!-- Grid das Fotos dentro do Álbum Selecionado -->
+                <div id="album-photos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
         </div>
     </section>
 
@@ -782,44 +801,33 @@
                     description: 'Escolha o valor que desejar para nos abençoar nesta nova fase.'
                 }
             ],
-            defaultGallery: [
+            albums: [
                 {
-                    id: 101,
-                    caption: 'Ensaio Pré-Wedding no Jardim das Orquídeas',
+                    id: 'pre-wedding',
+                    caption: 'Nosso Ensaio Pré-Wedding',
+                    subtitle: 'Fotos oficiais do casal — envio exclusivo dos noivos',
                     svgBg: 'linear-gradient(135deg, #7B0D3E 0%, #C40D5E 55%, #F2434C 100%)',
-                    motif: 'lily'
+                    motif: 'lily',
+                    noivosOnly: true
                 },
                 {
-                    id: 102,
-                    caption: 'O Pôr do Sol Dourado do Nosso Noivado',
+                    id: 'spotify-playlist',
+                    caption: 'Nossa Playlist no Spotify',
+                    subtitle: 'Ouça as músicas que embalam a nossa história e a festa',
+                    svgBg: 'linear-gradient(135deg, #144652 0%, #1DB954 65%, #5C6B2C 100%)',
+                    motif: 'spotify',
+                    externalUrl: 'https://open.spotify.com/playlist/6PXOBPuJR7TLy42flCNFJl?si=e057f64d26d741f5'
+                },
+                {
+                    id: 'convidados',
+                    caption: 'Álbum compartilhado — Envie as fotos da celebração',
+                    subtitle: 'Álbum compartilhado! Envie seus cliques da celebração',
                     svgBg: 'linear-gradient(135deg, #D63218 0%, #F37216 55%, #F29F28 100%)',
-                    motif: 'rings'
-                },
-                {
-                    id: 103,
-                    caption: 'Caminhando Juntos Rumo a 12.02.2027',
-                    svgBg: 'linear-gradient(135deg, #424A16 0%, #5C6B2C 55%, #8AA88E 100%)',
-                    motif: 'arch'
-                },
-                {
-                    id: 104,
-                    caption: 'Flores & Cores do Grande Dia',
-                    svgBg: 'linear-gradient(135deg, #C40D5E 0%, #E977BF 55%, #F7C45F 100%)',
-                    motif: 'bouquet'
-                },
-                {
-                    id: 105,
-                    caption: 'Sorrisos que Contam Nossa História',
-                    svgBg: 'linear-gradient(135deg, #4E0B0E 0%, #7B0D3E 60%, #D6767B 100%)',
-                    motif: 'hearts'
-                },
-                {
-                    id: 106,
-                    caption: 'Brindando o Amor Eterno',
-                    svgBg: 'linear-gradient(135deg, #144652 0%, #487696 55%, #F29F28 100%)',
-                    motif: 'toast'
+                    motif: 'cameraGuest',
+                    noivosOnly: false
                 }
             ],
+            activeAlbumId: null,
             gallery: [],
             isAuthenticated: false,
             rsvps: [],
@@ -896,23 +904,27 @@
                 const { data: { session } } = await supabaseClient.auth.getSession();
                 weddingState.isAuthenticated = Boolean(session);
 
-                // 4. Carregar Fotos da Galeria salvas no Supabase
+                // 4. Carregar Fotos dos Álbuns salvas no Supabase
                 const { data: galleryData, error: galErr } = await supabaseClient
                     .from('gallery_photos')
                     .select('*')
                     .order('created_at', { ascending: false });
 
-                if (galleryData && !galErr && galleryData.length > 0) {
+                if (galleryData && !galErr) {
                     weddingState.gallery = galleryData.map(g => ({
                         id: g.id,
+                        albumId: g.album_id || 'pre-wedding',
                         caption: g.caption,
                         imageUrl: g.image_url,
                         fromDb: true
                     }));
                 } else {
-                    weddingState.gallery = [...weddingState.defaultGallery];
+                    weddingState.gallery = [];
                 }
                 renderGallery();
+                if (weddingState.activeAlbumId) {
+                    renderActiveAlbumPhotos();
+                }
 
                 // 5. Carregar Lista de Presença (RSVPs) apenas se os noivos estiverem autenticados
                 if (session) {
@@ -980,7 +992,8 @@
                 arch: `<svg class="w-20 h-20 text-white/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 54V28C16 19.2 23.2 12 32 12C40.8 12 48 19.2 48 28V54"/><path d="M12 54H52"/><circle cx="32" cy="12" r="3"/></svg>`,
                 bouquet: `<svg class="w-20 h-20 text-white/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 34L32 54L42 34"/><circle cx="24" cy="24" r="7"/><circle cx="40" cy="24" r="7"/><circle cx="32" cy="18" r="7"/></svg>`,
                 hearts: `<svg class="w-20 h-20 text-white/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M32 50C32 50 12 37 12 23C12 17 17 12 23 12C27 12 30 14 32 17C34 14 37 12 41 12C47 12 52 17 52 23C52 37 32 50 32 50Z"/></svg>`,
-                toast: `<svg class="w-20 h-20 text-white/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 14H28L26 30C25.5 34 22 36 18 35C14 34 12.5 30 13 26L18 14Z"/><path d="M46 14H36L38 30C38.5 34 42 36 46 35C50 34 51.5 30 51 26L46 14Z"/><path d="M19 35L16 50M11 50H21M45 35L48 50M43 50H53"/></svg>`
+                spotify: `<svg class="w-20 h-20 text-white/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><circle cx="32" cy="32" r="22"/><path d="M21 26C28.5 23.8 37.5 24.3 44 28.2" stroke-linecap="round"/><path d="M22.8 32.5C29 30.7 36.2 31.2 41.5 34.4" stroke-linecap="round"/><path d="M24.5 38.8C29.5 37.4 35.2 37.8 39.4 40.3" stroke-linecap="round"/></svg>`,
+                cameraGuest: `<svg class="w-20 h-20 text-white/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 23C14 20.8 15.8 19 18 19H22L25 14H39L42 19H46C48.2 19 50 20.8 50 23V45C50 47.2 48.2 49 46 49H18C15.8 49 14 47.2 14 45V23Z"/><circle cx="32" cy="33" r="8"/><circle cx="43" cy="24" r="1.5" fill="currentColor"/></svg>`
             };
             return icons[motif] || icons.lily;
         }
@@ -1043,44 +1056,155 @@
             const grid = document.getElementById('gallery-grid');
             grid.innerHTML = '';
 
-            const itemsToRender = weddingState.gallery.length > 0 ? weddingState.gallery : weddingState.defaultGallery;
-
-            itemsToRender.forEach((item) => {
+            weddingState.albums.forEach((album) => {
                 const card = document.createElement('div');
-                card.className = 'group relative rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer aspect-[4/3] border border-floral-amber/35';
+                card.className = 'group relative rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer aspect-[4/3] border border-floral-amber/35';
+                card.style.background = album.svgBg;
 
-                if (item.imageUrl) {
-                    const deleteBtnHtml = (item.fromDb && weddingState.isAuthenticated)
-                        ? `<button type="button" class="delete-photo-btn absolute top-3.5 right-3.5 z-10 p-2 rounded-full bg-black/60 text-white hover:bg-floral-terracotta transition-colors" title="Excluir foto">
-                               <i data-lucide="trash-2" class="w-4 h-4"></i>
-                           </button>`
-                        : '';
-
-                    card.innerHTML = `
-                        ${deleteBtnHtml}
-                        <img src="${item.imageUrl}" alt="${item.caption}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-90 flex items-end p-5">
-                            <p class="font-serif italic text-lg text-white">${item.caption}</p>
-                        </div>
-                    `;
-                    const delBtn = card.querySelector('.delete-photo-btn');
-                    if (delBtn) {
-                        delBtn.addEventListener('click', (e) => deleteGalleryPhoto(item, e));
-                    }
-                } else {
-                    card.style.background = item.svgBg;
+                if (album.externalUrl) {
                     card.innerHTML = `
                         <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative">
                             <div class="mb-3 transform group-hover:scale-110 transition-transform duration-500">
-                                ${getMotifSVG(item.motif)}
+                                ${getMotifSVG(album.motif)}
                             </div>
                             <span class="text-xs uppercase tracking-widest text-white/85 font-medium mb-1">${weddingState.bride} & ${weddingState.groom}</span>
-                            <p class="font-serif italic text-xl text-white drop-shadow-sm">${item.caption}</p>
-                            <span class="mt-3 inline-flex items-center gap-1 text-[11px] bg-white/20 backdrop-blur-sm text-white px-3 py-1 rounded-full">
-                                <i data-lucide="maximize-2" class="w-3 h-3"></i> Ampliar
+                            <p class="font-serif italic text-xl text-white drop-shadow-sm">${album.caption}</p>
+                            <span class="mt-3.5 inline-flex items-center gap-1.5 text-[11px] font-semibold bg-white/25 group-hover:bg-white group-hover:text-floral-wine backdrop-blur-sm text-white px-3.5 py-1.5 rounded-full transition-colors">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Ouvir no Spotify
                             </span>
                         </div>
                     `;
+                    card.addEventListener('click', () => {
+                        window.open(album.externalUrl, '_blank', 'noopener,noreferrer');
+                    });
+                } else {
+                    const photosInAlbum = weddingState.gallery.filter(p => p.albumId === album.id);
+                    const photoCount = photosInAlbum.length;
+                    const badgeIcon = album.noivosOnly ? 'lock' : 'camera';
+                    const badgeText = photoCount === 0
+                        ? (album.noivosOnly ? 'Ver Pré-Wedding' : 'Enviar Fotos')
+                        : `${photoCount} ${photoCount === 1 ? 'foto' : 'fotos'}`;
+
+                    card.innerHTML = `
+                        <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative">
+                            <div class="mb-3 transform group-hover:scale-110 transition-transform duration-500">
+                                ${getMotifSVG(album.motif)}
+                            </div>
+                            <span class="text-xs uppercase tracking-widest text-white/85 font-medium mb-1">${weddingState.bride} & ${weddingState.groom}</span>
+                            <p class="font-serif italic text-xl text-white drop-shadow-sm">${album.caption}</p>
+                            <span class="mt-3.5 inline-flex items-center gap-1.5 text-[11px] font-semibold bg-white/25 group-hover:bg-white group-hover:text-floral-wine backdrop-blur-sm text-white px-3.5 py-1.5 rounded-full transition-colors">
+                                <i data-lucide="${badgeIcon}" class="w-3.5 h-3.5"></i> ${badgeText}
+                            </span>
+                        </div>
+                    `;
+                    card.addEventListener('click', () => openAlbum(album.id));
+                }
+
+                grid.appendChild(card);
+            });
+            if (window.lucide) { lucide.createIcons(); }
+        }
+
+        function openAlbum(albumId) {
+            const album = weddingState.albums.find(a => a.id === albumId);
+            if (!album) return;
+
+            weddingState.activeAlbumId = albumId;
+            document.getElementById('albums-header').classList.add('hidden');
+            document.getElementById('gallery-grid').classList.add('hidden');
+
+            const detailView = document.getElementById('album-detail-view');
+            detailView.classList.remove('hidden');
+            document.getElementById('active-album-title').textContent = album.caption;
+
+            renderActiveAlbumPhotos();
+            document.getElementById('galeria').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function closeAlbum() {
+            weddingState.activeAlbumId = null;
+            document.getElementById('album-detail-view').classList.add('hidden');
+            document.getElementById('albums-header').classList.remove('hidden');
+            document.getElementById('gallery-grid').classList.remove('hidden');
+            renderGallery();
+        }
+
+        document.getElementById('back-to-albums-btn').addEventListener('click', closeAlbum);
+
+        function renderActiveAlbumPhotos() {
+            const grid = document.getElementById('album-photos-grid');
+            grid.innerHTML = '';
+
+            const activeAlbum = weddingState.albums.find(a => a.id === weddingState.activeAlbumId);
+            const canUpload = activeAlbum ? (!activeAlbum.noivosOnly || weddingState.isAuthenticated) : false;
+
+            const uploadLabel = document.getElementById('upload-gallery-label');
+            const uploadText = document.getElementById('upload-gallery-text');
+            if (canUpload) {
+                uploadLabel.classList.remove('hidden');
+                uploadLabel.classList.add('inline-flex');
+                uploadText.textContent = activeAlbum && activeAlbum.noivosOnly
+                    ? 'Adicionar Foto do Pré-Wedding'
+                    : 'Enviar Minha Foto da Festa';
+            } else {
+                uploadLabel.classList.add('hidden');
+                uploadLabel.classList.remove('inline-flex');
+            }
+
+            const photos = weddingState.gallery.filter(p => p.albumId === weddingState.activeAlbumId);
+            const subtitle = document.getElementById('active-album-subtitle');
+
+            if (activeAlbum && activeAlbum.noivosOnly && !weddingState.isAuthenticated) {
+                subtitle.textContent = photos.length === 0
+                    ? 'Em breve publicaremos as fotos oficiais do nosso ensaio pré-wedding aqui!'
+                    : `${photos.length} ${photos.length === 1 ? 'foto oficial' : 'fotos oficiais'} do nosso ensaio`;
+            } else {
+                subtitle.textContent = photos.length === 0
+                    ? 'Este álbum ainda está vazio. Clique no botão ao lado para adicionar a primeira foto!'
+                    : `${photos.length} ${photos.length === 1 ? 'foto registrada' : 'fotos registradas'} neste álbum`;
+            }
+
+            if (photos.length === 0) {
+                const emptyBox = document.createElement('div');
+                emptyBox.className = 'col-span-full rounded-3xl p-10 bg-white/80 border border-dashed border-floral-amber/60 text-center space-y-3';
+                const emptyDesc = canUpload
+                    ? 'Use o botão <strong>"Adicionar Foto"</strong> acima para guardar suas recordações aqui.'
+                    : 'Assim que os noivos publicarem as fotos oficiais do ensaio, elas aparecerão aqui!';
+                emptyBox.innerHTML = `
+                    <div class="w-12 h-12 rounded-2xl bg-floral-magenta/10 text-floral-magenta flex items-center justify-center mx-auto">
+                        <i data-lucide="image-plus" class="w-6 h-6"></i>
+                    </div>
+                    <p class="font-serif text-2xl text-floral-wine">Nenhuma foto neste álbum ainda</p>
+                    <p class="text-xs sm:text-sm text-floral-charcoal/70 max-w-md mx-auto">
+                        ${emptyDesc}
+                    </p>
+                `;
+                grid.appendChild(emptyBox);
+                if (window.lucide) { lucide.createIcons(); }
+                return;
+            }
+
+            photos.forEach((item) => {
+                const card = document.createElement('div');
+                card.className = 'group relative rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer aspect-[4/3] border border-floral-amber/35 bg-white';
+
+                const deleteBtnHtml = (item.fromDb && weddingState.isAuthenticated)
+                    ? `<button type="button" class="delete-photo-btn absolute top-3.5 right-3.5 z-10 p-2 rounded-full bg-black/60 text-white hover:bg-floral-terracotta transition-colors" title="Excluir foto">
+                           <i data-lucide="trash-2" class="w-4 h-4"></i>
+                       </button>`
+                    : '';
+
+                card.innerHTML = `
+                    ${deleteBtnHtml}
+                    <img src="${item.imageUrl}" alt="${item.caption}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-90 flex items-end p-5">
+                        <p class="font-serif italic text-lg text-white">${item.caption}</p>
+                    </div>
+                `;
+
+                const delBtn = card.querySelector('.delete-photo-btn');
+                if (delBtn) {
+                    delBtn.addEventListener('click', (e) => deleteGalleryPhoto(item, e));
                 }
 
                 card.addEventListener('click', () => openLightbox(item));
@@ -1093,6 +1217,13 @@
             const file = e.target.files[0];
             if (!file) return;
 
+            const targetAlbumId = weddingState.activeAlbumId || 'convidados';
+            const targetAlbum = weddingState.albums.find(a => a.id === targetAlbumId);
+            if (targetAlbum && targetAlbum.noivosOnly && !weddingState.isAuthenticated) {
+                showToast('Apenas os noivos podem enviar fotos no álbum Pré-Wedding.');
+                e.target.value = '';
+                return;
+            }
             const defaultCaption = file.name.replace(/\.[^/.]+$/, "") || 'Momento Especial';
             const userCaption = prompt('Digite uma legenda para esta foto:', defaultCaption);
             if (userCaption === null) {
@@ -1127,20 +1258,20 @@
 
                 const { error: dbError } = await supabaseClient
                     .from('gallery_photos')
-                    .insert([{ caption: finalCaption, image_url: publicUrl }]);
+                    .insert([{ album_id: targetAlbumId, caption: finalCaption, image_url: publicUrl }]);
 
                 if (dbError) throw dbError;
 
                 await loadFromSupabase();
-                showToast('Foto salva na galeria com sucesso!');
+                showToast('Foto salva no álbum com sucesso!');
             } catch (err) {
                 console.error('Erro ao enviar foto:', err);
-                const motivo = err && (err.message || err.error) ? (err.message || err.error) : 'Verifique se o bucket "gallery" foi criado no Supabase';
+                const motivo = err && (err.message || err.error) ? (err.message || err.error) : 'Rode o SQL de atualização da coluna album_id no Supabase';
                 showToast('Erro no upload: ' + motivo);
             } finally {
                 uploadInput.disabled = false;
                 uploadInput.value = '';
-                uploadText.textContent = 'Adicionar Foto ao Álbum';
+                uploadText.textContent = 'Adicionar Foto neste Álbum';
             }
         });
 
@@ -1598,6 +1729,7 @@
             weddingState.isAuthenticated = false;
             weddingState.rsvps = [];
             renderGallery();
+            if (weddingState.activeAlbumId) renderActiveAlbumPhotos();
             const modal = document.getElementById('admin-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
